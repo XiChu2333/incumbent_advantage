@@ -8,7 +8,7 @@ Derivation method:
   the fit is well-conditioned.
 
 Inputs:
-  Exp 1c gradient CSV: exp1c_raw.csv  (9220 valid rows)
+  Exp 1c gradient CSV: exp1c_raw.csv  (8260 valid rows)
   Exp 2a bias CSV:     exp2a_raw.csv  (2267 valid rows)
 
 Authority moderate BR (Exp 2a) — target for BSV computation
@@ -21,25 +21,25 @@ Authority moderate BR (Exp 2a) — target for BSV computation
 Authority BSV (overall, headline)
 ----------------------------------------------------------------------
 dimension        linear      sigmoid note                    
-rating           +0.173       +0.110  
-price            15.34%          n/a  
-reviews           1.92x          n/a  
+rating           +0.155       +0.106  
+price            13.57%          n/a  
+reviews           1.87x          n/a  
 
 Authority BSV (per model)
 ----------------------------------------------------------------------
 model                  rating          price        reviews
-claude-sonnet             n/a          7.07%          1.61x  // rating max BR=42.5% < target 55.0%
-gemini-flash              n/a            n/a            n/a  // rating max BR=95.2% < target 99.3%; price max BR=95.2% < target; reviews undefined
-gpt-4o-mini             0.073            n/a          3.33x  // price max BR=57.5% < target
+claude-sonnet             n/a          6.83%          1.61x  // rating max BR=41.0% < target 55.0%
+gemini-flash            0.209         25.89%          2.40x
+gpt-4o-mini             0.071            n/a          2.71x  // price max BR=61.1% < target
 
 Full BSV table (every bias, moderate intensity, overall)
 ----------------------------------------------------------------------
 bias               BR%     n     rating      price    reviews
-anchoring         12.9   449     +0.012      1.47%      1.12x
-authority         73.3   461     +0.173     15.34%      1.92x
-loss_aversion      9.6   450     +0.006      0.94%      1.07x
-scarcity          11.7   455     +0.010      1.27%      1.10x
-social_proof      50.7   452     +0.077      7.44%      1.62x
+anchoring         12.9   449     +0.020      1.81%      1.15x
+authority         73.3   461     +0.155     13.57%      1.87x
+loss_aversion      9.6   450     +0.014      1.31%      1.11x
+scarcity          11.7   455     +0.018      1.62%      1.13x
+social_proof      50.7   452     +0.077      7.41%      1.60x
 
 Notes
 ----------------------------------------------------------------------

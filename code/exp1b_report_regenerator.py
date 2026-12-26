@@ -17,6 +17,8 @@ Output: overwrites results/exp1b/exp1b_report.txt
 
 import re
 import pandas as pd
+
+from dry_run_guard import assert_no_dry_run
 import numpy as np
 from pathlib import Path
 from collections import Counter
@@ -65,7 +67,7 @@ LEAKED_FEATURES = {
 
 
 def main():
-    raw = pd.read_csv(CSV_PATH)
+    raw = assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name)
     n_total = len(raw)
     v = raw[raw["is_parse_fail"] == False].copy()
     n_valid = len(v)

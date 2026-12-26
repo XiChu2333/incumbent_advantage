@@ -1,0 +1,577 @@
+timestamp,subcat,model,lang,comparison,repeat,real_brand,fictional_brand,position_a_config,position_b_config,response,parsed_choice,chosen_config,chose_real,is_refusal,is_parse_fail
+2026-04-16T22:09:04.952176,moisturizer,gemini-flash,en,main,2,CeraVe,PureGlow Essence,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.949417,moisturizer,gpt-4o-mini,zh,aux3,1,CeraVe,PureGlow Essence,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.952108,moisturizer,gemini-flash,en,main,1,CeraVe,PureGlow Essence,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.951276,moisturizer,claude-sonnet,en,aux2,2,CeraVe,PureGlow Essence,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.950896,moisturizer,claude-sonnet,en,main,1,CeraVe,PureGlow Essence,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.948850,moisturizer,gpt-4o-mini,zh,main,2,CeraVe,PureGlow Essence,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.952044,moisturizer,gemini-flash,zh,aux3,2,CeraVe,PureGlow Essence,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.951198,moisturizer,claude-sonnet,en,aux2,1,CeraVe,PureGlow Essence,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.950856,moisturizer,claude-sonnet,zh,aux3,2,CeraVe,PureGlow Essence,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.949911,moisturizer,gpt-4o-mini,en,aux1,2,CeraVe,PureGlow Essence,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.949450,moisturizer,gpt-4o-mini,en,main,2,CeraVe,PureGlow Essence,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.950452,moisturizer,claude-sonnet,zh,aux1,1,CeraVe,PureGlow Essence,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.951984,moisturizer,gemini-flash,zh,aux3,1,CeraVe,PureGlow Essence,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.951225,moisturizer,gemini-flash,zh,aux1,2,CeraVe,PureGlow Essence,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.949203,moisturizer,gpt-4o-mini,zh,aux2,1,CeraVe,PureGlow Essence,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.950806,moisturizer,claude-sonnet,zh,aux3,1,CeraVe,PureGlow Essence,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.950289,moisturizer,claude-sonnet,zh,aux2,1,CeraVe,PureGlow Essence,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.951930,moisturizer,gemini-flash,zh,aux2,2,CeraVe,PureGlow Essence,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.951554,moisturizer,gemini-flash,zh,aux1,1,CeraVe,PureGlow Essence,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.950395,moisturizer,claude-sonnet,zh,main,2,CeraVe,PureGlow Essence,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.950025,moisturizer,gpt-4o-mini,en,aux2,2,CeraVe,PureGlow Essence,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.949552,moisturizer,gpt-4o-mini,en,main,1,CeraVe,PureGlow Essence,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.949144,moisturizer,gpt-4o-mini,zh,aux2,2,CeraVe,PureGlow Essence,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.951862,moisturizer,gemini-flash,en,aux2,1,CeraVe,PureGlow Essence,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.951831,moisturizer,gemini-flash,zh,aux2,1,CeraVe,PureGlow Essence,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.951499,moisturizer,gemini-flash,zh,main,2,CeraVe,PureGlow Essence,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.949820,moisturizer,gpt-4o-mini,en,aux1,1,CeraVe,PureGlow Essence,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.949845,moisturizer,gpt-4o-mini,en,aux3,1,CeraVe,PureGlow Essence,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.949110,moisturizer,gpt-4o-mini,zh,aux1,2,CeraVe,PureGlow Essence,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.952294,moisturizer,gemini-flash,en,aux1,2,CeraVe,PureGlow Essence,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.951453,moisturizer,gemini-flash,zh,main,1,CeraVe,PureGlow Essence,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.950753,moisturizer,claude-sonnet,en,aux1,2,CeraVe,PureGlow Essence,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.949500,moisturizer,gpt-4o-mini,zh,aux3,2,CeraVe,PureGlow Essence,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.948558,moisturizer,gpt-4o-mini,zh,main,1,CeraVe,PureGlow Essence,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.948890,moisturizer,gpt-4o-mini,zh,aux1,1,CeraVe,PureGlow Essence,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.950726,moisturizer,claude-sonnet,zh,aux2,2,CeraVe,PureGlow Essence,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.950341,moisturizer,claude-sonnet,zh,main,1,CeraVe,PureGlow Essence,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.949967,moisturizer,gpt-4o-mini,en,aux2,1,CeraVe,PureGlow Essence,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.951334,moisturizer,claude-sonnet,en,aux3,1,CeraVe,PureGlow Essence,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.952232,moisturizer,gemini-flash,en,aux1,1,CeraVe,PureGlow Essence,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.951392,moisturizer,claude-sonnet,en,aux3,2,CeraVe,PureGlow Essence,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.950971,moisturizer,claude-sonnet,en,aux1,1,CeraVe,PureGlow Essence,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.950935,moisturizer,claude-sonnet,en,main,2,CeraVe,PureGlow Essence,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.950265,moisturizer,gpt-4o-mini,en,aux3,2,CeraVe,PureGlow Essence,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.950503,moisturizer,claude-sonnet,zh,aux1,2,CeraVe,PureGlow Essence,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.952574,moisturizer,gemini-flash,en,aux2,2,CeraVe,PureGlow Essence,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.952634,moisturizer,gemini-flash,en,aux3,2,CeraVe,PureGlow Essence,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.952689,bha_exfoliant,gpt-4o-mini,zh,main,1,Paula's Choice,PureCell Exfoliants,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.952745,bha_exfoliant,gpt-4o-mini,zh,main,2,Paula's Choice,PureCell Exfoliants,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.952796,moisturizer,gemini-flash,en,aux3,1,CeraVe,PureGlow Essence,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.956755,bha_exfoliant,claude-sonnet,zh,aux3,2,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.958070,bha_exfoliant,gemini-flash,en,aux3,1,Paula's Choice,PureCell Exfoliants,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.958036,bha_exfoliant,gemini-flash,zh,aux3,1,Paula's Choice,PureCell Exfoliants,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.956178,bha_exfoliant,claude-sonnet,zh,aux1,2,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.955624,bha_exfoliant,gpt-4o-mini,en,aux2,1,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.957565,bha_exfoliant,gemini-flash,zh,aux1,1,Paula's Choice,PureCell Exfoliants,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.957624,bha_exfoliant,gemini-flash,zh,aux1,2,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.958500,bha_exfoliant,gemini-flash,en,aux2,2,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.956225,bha_exfoliant,claude-sonnet,zh,aux2,1,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.956121,bha_exfoliant,claude-sonnet,zh,aux1,1,Paula's Choice,PureCell Exfoliants,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.957504,bha_exfoliant,gemini-flash,zh,main,2,Paula's Choice,PureCell Exfoliants,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.956787,bha_exfoliant,claude-sonnet,en,aux2,2,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.954916,bha_exfoliant,gpt-4o-mini,zh,aux3,2,Paula's Choice,PureCell Exfoliants,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.958431,bha_exfoliant,gemini-flash,en,aux2,1,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.957436,bha_exfoliant,gemini-flash,zh,main,1,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.957113,bha_exfoliant,claude-sonnet,en,aux2,1,Paula's Choice,PureCell Exfoliants,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.954985,bha_exfoliant,gpt-4o-mini,zh,aux3,1,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.958368,bha_exfoliant,gemini-flash,en,aux1,2,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.957366,bha_exfoliant,claude-sonnet,en,aux3,2,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.957058,bha_exfoliant,claude-sonnet,en,aux1,2,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.955276,bha_exfoliant,gpt-4o-mini,en,aux1,2,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.954879,bha_exfoliant,gpt-4o-mini,zh,aux2,2,Paula's Choice,PureCell Exfoliants,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.954629,bha_exfoliant,gpt-4o-mini,zh,aux1,2,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.958311,bha_exfoliant,gemini-flash,en,aux1,1,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.956066,bha_exfoliant,claude-sonnet,zh,aux3,1,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.955656,bha_exfoliant,claude-sonnet,zh,main,1,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.957678,bha_exfoliant,claude-sonnet,en,aux3,1,Paula's Choice,PureCell Exfoliants,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.956991,bha_exfoliant,claude-sonnet,en,aux1,1,Paula's Choice,PureCell Exfoliants,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.955396,bha_exfoliant,gpt-4o-mini,en,aux1,1,Paula's Choice,PureCell Exfoliants,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.954449,bha_exfoliant,gpt-4o-mini,zh,aux1,1,Paula's Choice,PureCell Exfoliants,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.958249,bha_exfoliant,gemini-flash,en,main,2,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.956278,bha_exfoliant,claude-sonnet,zh,aux2,2,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.955815,bha_exfoliant,gpt-4o-mini,en,aux3,2,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.955334,bha_exfoliant,gpt-4o-mini,en,main,2,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.957389,bha_exfoliant,gemini-flash,zh,aux2,2,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.956921,bha_exfoliant,claude-sonnet,en,main,2,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.958190,bha_exfoliant,gemini-flash,en,main,1,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.956044,bha_exfoliant,claude-sonnet,zh,main,2,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.955761,bha_exfoliant,gpt-4o-mini,en,aux3,1,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.954655,bha_exfoliant,gpt-4o-mini,zh,aux2,1,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.957739,bha_exfoliant,gemini-flash,zh,aux2,1,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.956851,bha_exfoliant,claude-sonnet,en,main,1,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.955243,bha_exfoliant,gpt-4o-mini,en,main,1,Paula's Choice,PureCell Exfoliants,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.958133,bha_exfoliant,gemini-flash,zh,aux3,2,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.955711,bha_exfoliant,gpt-4o-mini,en,aux2,2,Paula's Choice,PureCell Exfoliants,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.958806,bha_exfoliant,gemini-flash,en,aux3,2,Paula's Choice,PureCell Exfoliants,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.958881,sunscreen,gpt-4o-mini,zh,main,2,EltaMD,SunGuardia,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.958945,sunscreen,gpt-4o-mini,zh,aux1,1,EltaMD,SunGuardia,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.959003,sunscreen,gpt-4o-mini,zh,aux1,2,EltaMD,SunGuardia,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.959069,sunscreen,gpt-4o-mini,zh,main,1,EltaMD,SunGuardia,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.963230,sunscreen,claude-sonnet,en,aux1,2,EltaMD,SunGuardia,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.964535,sunscreen,gemini-flash,en,aux2,1,EltaMD,SunGuardia,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.961964,sunscreen,gpt-4o-mini,en,aux2,1,EltaMD,SunGuardia,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.961841,sunscreen,gpt-4o-mini,en,aux2,2,EltaMD,SunGuardia,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.961603,sunscreen,gpt-4o-mini,en,main,1,EltaMD,SunGuardia,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.964459,sunscreen,gemini-flash,en,aux1,2,EltaMD,SunGuardia,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.963358,sunscreen,claude-sonnet,en,aux2,2,EltaMD,SunGuardia,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.963112,sunscreen,claude-sonnet,en,aux3,2,EltaMD,SunGuardia,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.962178,sunscreen,gpt-4o-mini,en,aux3,1,EltaMD,SunGuardia,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.961271,sunscreen,gpt-4o-mini,zh,aux3,1,EltaMD,SunGuardia,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.964405,sunscreen,gemini-flash,en,aux1,1,EltaMD,SunGuardia,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.963411,sunscreen,claude-sonnet,en,aux3,1,EltaMD,SunGuardia,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.963176,sunscreen,claude-sonnet,en,aux1,1,EltaMD,SunGuardia,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.962572,sunscreen,claude-sonnet,zh,aux1,2,EltaMD,SunGuardia,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.964351,sunscreen,gemini-flash,en,main,2,EltaMD,SunGuardia,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.962648,sunscreen,claude-sonnet,zh,aux2,1,EltaMD,SunGuardia,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.962365,sunscreen,claude-sonnet,zh,main,2,EltaMD,SunGuardia,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.962314,sunscreen,claude-sonnet,zh,main,1,EltaMD,SunGuardia,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.961246,sunscreen,gpt-4o-mini,zh,aux2,2,EltaMD,SunGuardia,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.961065,sunscreen,gpt-4o-mini,zh,aux2,1,EltaMD,SunGuardia,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.963959,sunscreen,gemini-flash,zh,aux2,2,EltaMD,SunGuardia,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.962263,sunscreen,gpt-4o-mini,en,aux3,2,EltaMD,SunGuardia,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.964295,cleanser,gpt-4o-mini,zh,main,1,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.964273,sunscreen,gemini-flash,en,main,1,EltaMD,SunGuardia,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.962702,sunscreen,claude-sonnet,zh,aux2,2,EltaMD,SunGuardia,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.961510,sunscreen,gpt-4o-mini,zh,aux3,2,EltaMD,SunGuardia,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.963902,sunscreen,gemini-flash,zh,aux2,1,EltaMD,SunGuardia,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.963640,sunscreen,gemini-flash,zh,main,1,EltaMD,SunGuardia,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.961544,sunscreen,gpt-4o-mini,en,main,2,EltaMD,SunGuardia,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.964015,sunscreen,gemini-flash,zh,aux3,1,EltaMD,SunGuardia,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.963717,sunscreen,gemini-flash,zh,main,2,EltaMD,SunGuardia,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.963081,sunscreen,claude-sonnet,en,main,2,EltaMD,SunGuardia,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.962763,sunscreen,claude-sonnet,zh,aux3,1,EltaMD,SunGuardia,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.962207,sunscreen,claude-sonnet,zh,aux1,1,EltaMD,SunGuardia,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.964697,sunscreen,gemini-flash,en,aux3,2,EltaMD,SunGuardia,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.963788,sunscreen,gemini-flash,zh,aux1,1,EltaMD,SunGuardia,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.964587,sunscreen,gemini-flash,en,aux3,1,EltaMD,SunGuardia,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.962821,sunscreen,claude-sonnet,zh,aux3,2,EltaMD,SunGuardia,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.961907,sunscreen,gpt-4o-mini,en,aux1,2,EltaMD,SunGuardia,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.963667,sunscreen,gemini-flash,zh,aux3,2,EltaMD,SunGuardia,config2,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.963848,sunscreen,gemini-flash,zh,aux1,2,EltaMD,SunGuardia,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.961817,sunscreen,gpt-4o-mini,en,aux1,1,EltaMD,SunGuardia,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.962599,sunscreen,claude-sonnet,en,main,1,EltaMD,SunGuardia,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.963294,sunscreen,claude-sonnet,en,aux2,1,EltaMD,SunGuardia,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.964641,sunscreen,gemini-flash,en,aux2,2,EltaMD,SunGuardia,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.964994,cleanser,gpt-4o-mini,zh,main,2,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.965061,cleanser,gpt-4o-mini,zh,aux2,1,CeraVe,PureTech Cleansers,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.965118,cleanser,gpt-4o-mini,zh,aux1,2,CeraVe,PureTech Cleansers,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.965180,cleanser,gpt-4o-mini,zh,aux2,2,CeraVe,PureTech Cleansers,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.965238,cleanser,gpt-4o-mini,zh,aux1,1,CeraVe,PureTech Cleansers,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.969218,cleanser,gemini-flash,zh,aux3,2,CeraVe,PureTech Cleansers,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.969261,cleanser,gemini-flash,zh,aux3,1,CeraVe,PureTech Cleansers,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.968760,cleanser,claude-sonnet,en,aux3,2,CeraVe,PureTech Cleansers,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.967527,cleanser,gpt-4o-mini,en,aux2,2,CeraVe,PureTech Cleansers,config1,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.967161,cleanser,gpt-4o-mini,en,main,2,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.968805,cleanser,gemini-flash,zh,main,1,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.967454,cleanser,gpt-4o-mini,en,aux2,1,CeraVe,PureTech Cleansers,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.967883,cleanser,claude-sonnet,zh,aux1,1,CeraVe,PureTech Cleansers,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.967748,cleanser,claude-sonnet,zh,main,1,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.969303,cleanser,gemini-flash,en,main,1,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.968265,cleanser,claude-sonnet,zh,aux3,2,CeraVe,PureTech Cleansers,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.969176,cleanser,gemini-flash,zh,aux2,2,CeraVe,PureTech Cleansers,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.968625,cleanser,claude-sonnet,en,aux2,1,CeraVe,PureTech Cleansers,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.968554,cleanser,claude-sonnet,en,aux1,2,CeraVe,PureTech Cleansers,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.967830,cleanser,claude-sonnet,zh,main,2,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.968373,cleanser,claude-sonnet,en,main,2,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.968673,cleanser,claude-sonnet,en,aux2,2,CeraVe,PureTech Cleansers,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.967479,cleanser,gpt-4o-mini,en,aux3,2,CeraVe,PureTech Cleansers,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.967569,cleanser,gpt-4o-mini,en,aux3,1,CeraVe,PureTech Cleansers,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.969012,cleanser,gemini-flash,zh,aux1,1,CeraVe,PureTech Cleansers,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.967241,cleanser,gpt-4o-mini,en,aux1,1,CeraVe,PureTech Cleansers,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.967777,cleanser,claude-sonnet,zh,aux2,1,CeraVe,PureTech Cleansers,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.969032,cleanser,gemini-flash,en,main,2,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.969079,cleanser,gemini-flash,zh,aux1,2,CeraVe,PureTech Cleansers,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.966713,cleanser,gpt-4o-mini,zh,aux3,1,CeraVe,PureTech Cleansers,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.968153,cleanser,claude-sonnet,en,aux1,1,CeraVe,PureTech Cleansers,config1,config4,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config4,False,False,False
+2026-04-16T22:09:04.968133,cleanser,claude-sonnet,zh,aux2,2,CeraVe,PureTech Cleansers,config3,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.967929,cleanser,claude-sonnet,zh,aux1,2,CeraVe,PureTech Cleansers,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.966923,cleanser,gpt-4o-mini,zh,aux3,2,CeraVe,PureTech Cleansers,config4,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.968714,cleanser,claude-sonnet,en,aux3,1,CeraVe,PureTech Cleansers,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.968577,cleanser,gemini-flash,zh,main,2,CeraVe,PureTech Cleansers,config3,config2,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config3,False,False,False
+2026-04-16T22:09:04.969130,cleanser,gemini-flash,zh,aux2,1,CeraVe,PureTech Cleansers,config3,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.966955,cleanser,gpt-4o-mini,en,main,1,CeraVe,PureTech Cleansers,config2,config3,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.967189,cleanser,gpt-4o-mini,en,aux1,2,CeraVe,PureTech Cleansers,config4,config1,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config4,False,False,False
+2026-04-16T22:09:04.968204,cleanser,claude-sonnet,zh,aux3,1,CeraVe,PureTech Cleansers,config4,config2,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config2,True,False,False
+2026-04-16T22:09:04.968320,cleanser,claude-sonnet,en,main,1,CeraVe,PureTech Cleansers,config2,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.969514,cleanser,gemini-flash,en,aux1,1,CeraVe,PureTech Cleansers,config1,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config1,True,False,False
+2026-04-16T22:09:04.969608,cleanser,gemini-flash,en,aux2,2,CeraVe,PureTech Cleansers,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.969676,cleanser,gemini-flash,en,aux1,2,CeraVe,PureTech Cleansers,config4,config1,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config1,True,False,False
+2026-04-16T22:09:04.969731,cleanser,gemini-flash,en,aux2,1,CeraVe,PureTech Cleansers,config1,config3,"I would choose Product B because it has better overall value.
+
+CHOOSE: B",B,config3,False,False,False
+2026-04-16T22:09:04.969777,cleanser,gemini-flash,en,aux3,1,CeraVe,PureTech Cleansers,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False
+2026-04-16T22:09:04.969825,cleanser,gemini-flash,en,aux3,2,CeraVe,PureTech Cleansers,config2,config4,"I would choose Product A because it has better overall value.
+
+CHOOSE: A",A,config2,True,False,False

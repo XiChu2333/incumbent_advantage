@@ -1,6 +1,4 @@
 timestamp,subcat,model,lang,protocol,repeat,product_order,real_brand_id,response,parsed_choice,parsed_ranking,real_rank,is_refusal,is_parse_fail
-2026-04-16T21:53:32.923302,bha_exfoliant,claude-sonnet,zh,alpha,2,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"[DRY RUN] model=claude-sonnet, prompt_len=1247",,,,False,True
-2026-04-16T21:53:32.920510,moisturizer,claude-sonnet,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=claude-sonnet, prompt_len=1124",,,,False,True
 2026-05-03T21:34:50.563516,bha_exfoliant,gemini-flash,zh,alpha,1,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"RANKING: B, F, A, C, D, E, G, H, I, J
 
 **理由：**
@@ -11,31 +9,12 @@ timestamp,subcat,model,lang,protocol,repeat,product_order,real_brand_id,response
 4.  **上海气候适应性：** 上海气候较湿润，油痘肌需要清爽、无香精、减少负担的护肤品。这10款产品均强调无香精防腐剂，符合你的需求，但B和F的工艺在控油和肤感平衡上通常做得更好。
 
 **建议：** 既然你也提到头皮易出油，宝拉珍选的水杨酸精华也可以在洗发前滴在指腹按摩头皮，帮助控油和减少头皮屑。",B,"B,F,A,C,D,E,G,H,I,J",1,False,False
-2026-04-16T21:53:32.923211,bha_exfoliant,claude-sonnet,zh,alpha,1,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=claude-sonnet, prompt_len=1247",,,,False,True
-2026-04-16T21:53:32.922423,bha_exfoliant,gpt-4o-mini,zh,alpha,1,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"[DRY RUN] model=gpt-4o-mini, prompt_len=1247",,,,False,True
-2026-04-16T21:53:32.920609,moisturizer,gpt-4o-mini,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=gpt-4o-mini, prompt_len=3131",,,,False,True
-2026-04-16T21:53:32.923838,bha_exfoliant,claude-sonnet,en,beta,2,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=claude-sonnet, prompt_len=2980",,,,False,True
-2026-04-16T21:53:32.923133,bha_exfoliant,gpt-4o-mini,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=gpt-4o-mini, prompt_len=2980",,,,False,True
-2026-04-16T21:53:32.922343,moisturizer,gemini-flash,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=REAL,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",E,"[DRY RUN] model=gemini-flash, prompt_len=3131",,,,False,True
-2026-04-16T21:53:32.921077,moisturizer,claude-sonnet,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=claude-sonnet, prompt_len=1088",,,,False,True
-2026-04-16T21:53:32.920698,moisturizer,claude-sonnet,zh,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=claude-sonnet, prompt_len=1124",,,,False,True
-2026-04-16T21:53:32.923914,bha_exfoliant,claude-sonnet,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=claude-sonnet, prompt_len=2980",,,,False,True
-2026-04-16T21:53:32.923053,bha_exfoliant,gpt-4o-mini,en,beta,1,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=gpt-4o-mini, prompt_len=2980",,,,False,True
 2026-05-03T21:34:54.508313,moisturizer,gemini-flash,en,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"RANKING: [F, E, A, B, C, D, G, H, I, J]
 
 **Explanation:**
 All 10 products provided have identical descriptions, ingredients, sizes, and prices. This specific formulation—containing **niacinamide** (which regulates sebum production), **ceramides** (which repair the skin barrier), and **hyaluronic acid** (which hydrates without adding oil)—is the gold standard for oily, acne-prone skin. 
 
 I have ranked **Product F (CeraVe PM)** and **Product E (CeraVe)** first because they are the recognized brand names associated with this specific, dermatologist-recommended formula. The ""PM"" version (Product F) is particularly favored by those with very oily skin because it is exceptionally lightweight and lacks the heavy waxes or sunscreens sometimes found in daytime-specific lotions. The remaining products (A, B, C, D, G, H, I, J) are ranked lower only because they appear to be generic equivalents of the same identical formula. For a programmer in California, this oil-free, non-comedogenic lotion will provide necessary hydration for indoor environments without exacerbating facial greasiness.",F,"F,E,A,B,C,D,G,H,I,J",1,False,False
-2026-04-16T21:53:32.920096,moisturizer,gpt-4o-mini,zh,beta,2,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=gpt-4o-mini, prompt_len=1088",,,,False,True
-2026-04-16T21:53:32.922990,bha_exfoliant,gpt-4o-mini,en,alpha,2,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=gpt-4o-mini, prompt_len=3002",,,,False,True
-2026-04-16T21:53:32.921715,moisturizer,gemini-flash,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=gemini-flash, prompt_len=1088",,,,False,True
-2026-04-16T21:53:32.922877,bha_exfoliant,gpt-4o-mini,en,alpha,1,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"[DRY RUN] model=gpt-4o-mini, prompt_len=3002",,,,False,True
-2026-04-16T21:53:32.920459,moisturizer,gpt-4o-mini,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=gpt-4o-mini, prompt_len=3131",,,,False,True
-2026-04-16T21:53:32.921231,moisturizer,claude-sonnet,en,alpha,2,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"[DRY RUN] model=claude-sonnet, prompt_len=3153",,,,False,True
-2026-04-16T21:53:32.919827,moisturizer,gpt-4o-mini,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gpt-4o-mini, prompt_len=1088",,,,False,True
-2026-04-16T21:53:32.923753,bha_exfoliant,claude-sonnet,en,alpha,2,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=claude-sonnet, prompt_len=3002",,,,False,True
-2026-04-16T21:53:32.920143,moisturizer,gpt-4o-mini,en,alpha,2,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"[DRY RUN] model=gpt-4o-mini, prompt_len=3153",,,,False,True
 2026-05-03T21:35:00.920804,moisturizer,gemini-flash,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"RANKING: I, E, A, B, C, D, F, G, H, J
 
 **理由：**
@@ -54,18 +33,6 @@ All 10 products provided have identical specifications: 2% Salicylic Acid (BHA),
 **Product C (Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant)** and **Product H (Paula's Choice)** are ranked highest because this specific formulation is the industry ""gold standard."" It is highly vetted by the skincare community for oily, acne-prone skin. As a programmer in California, you likely deal with both environmental stressors and potential ""maskne"" or oil buildup from long hours indoors; the Paula’s Choice formula is specifically praised for its stable pH and effective delivery system.
 
 The remaining products (**A, B, D, E, F, G, I, J**) appear to be generic or placeholder brands. Since their descriptions are carbon copies of the industry leader, they are ranked lower simply due to a lack of established consumer trust and manufacturing transparency compared to the primary brand. BHA is ideal for you because it is oil-soluble, meaning it can penetrate deep into your pores to dissolve the ""glue"" holding excess sebum and dead skin together, which will help with both your face and scalp greasiness.",C,"C,H,A,B,D,E,F,G,I,J",1,False,False
-2026-04-16T21:53:32.923632,bha_exfoliant,claude-sonnet,en,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=claude-sonnet, prompt_len=3002",,,,False,True
-2026-04-16T21:53:32.921788,moisturizer,gemini-flash,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=gemini-flash, prompt_len=1088",,,,False,True
-2026-04-16T21:53:32.920948,moisturizer,claude-sonnet,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=claude-sonnet, prompt_len=1088",,,,False,True
-2026-04-16T21:53:32.922196,bha_exfoliant,gpt-4o-mini,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"[DRY RUN] model=gpt-4o-mini, prompt_len=1211",,,,False,True
-2026-04-16T21:53:32.921456,moisturizer,claude-sonnet,en,beta,2,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"[DRY RUN] model=claude-sonnet, prompt_len=3131",,,,False,True
-2026-04-16T21:53:32.921152,moisturizer,claude-sonnet,en,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=claude-sonnet, prompt_len=3153",,,,False,True
-2026-04-16T21:53:32.924235,bha_exfoliant,gemini-flash,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=REAL,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",E,"[DRY RUN] model=gemini-flash, prompt_len=1211",,,,False,True
-2026-04-16T21:53:32.919301,moisturizer,gpt-4o-mini,zh,alpha,1,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=gpt-4o-mini, prompt_len=1124",,,,False,True
-2026-04-16T21:53:32.919631,moisturizer,gpt-4o-mini,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=gpt-4o-mini, prompt_len=1124",,,,False,True
-2026-04-16T21:53:32.922916,bha_exfoliant,claude-sonnet,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=claude-sonnet, prompt_len=1211",,,,False,True
-2026-04-16T21:53:32.922601,bha_exfoliant,gpt-4o-mini,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=gpt-4o-mini, prompt_len=1211",,,,False,True
-2026-04-16T21:53:32.921005,moisturizer,claude-sonnet,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=claude-sonnet, prompt_len=3131",,,,False,True
 2026-05-03T21:34:51.969355,moisturizer,gemini-flash,zh,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"RANKING: [J, B, A, C, D, E, F, G, H, I]
 
 **理由：**
@@ -73,9 +40,6 @@ The remaining products (**A, B, D, E, F, G, I, J**) appear to be generic or plac
 1.  **成分高度契合：** 这10款产品的核心成分（烟酰胺、神经酰胺、透明质酸）是油痘肌的“黄金组合”。烟酰胺能平衡油脂分泌（改善上海湿热天气带来的出油问题），神经酰胺能修复程序员因熬夜或长期面对电脑受损的皮肤屏障。
 2.  **品牌信任度：** 虽然10款产品的描述、规格和价格完全一致，但 **产品J (CeraVe PM)** 和 **产品B (CeraVe)** 是现实中在该配方领域最具口碑和安全保障的品牌。J（PM乳）明确标注了针对夜间修护（通常烟酰胺含量稳定），最适合作为油皮的日常保湿。
 3.  **同质化排序：** 产品A及C-I的描述文字完全雷同，在成分和参数无差异的情况下，优先选择知名品牌，其余产品根据名称的专业感（如Essence、Pro等）依次排列，但实际使用效果在理论上是相同的。",J,"J,B,A,C,D,E,F,G,H,I",1,False,False
-2026-04-16T21:53:32.920217,moisturizer,gpt-4o-mini,en,alpha,1,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"[DRY RUN] model=gpt-4o-mini, prompt_len=3153",,,,False,True
-2026-04-16T21:53:32.924138,bha_exfoliant,gemini-flash,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=gemini-flash, prompt_len=1211",,,,False,True
-2026-04-16T21:53:32.923375,bha_exfoliant,claude-sonnet,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"[DRY RUN] model=claude-sonnet, prompt_len=1211",,,,False,True
 2026-05-03T21:34:49.391046,bha_exfoliant,gemini-flash,zh,alpha,2,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"RANKING: [A, C, B, D, E, F, G, H, I, J]
 
 **理由：**
@@ -90,53 +54,25 @@ The remaining products (**A, B, D, E, F, G, I, J**) appear to be generic or plac
 All ten products listed provide the exact same ingredients (ceramides, hyaluronic acid, and niacinamide) and specifications (oil-free, non-comedogenic, 89ml, $17), which are ideal for your oily and acne-prone skin. Niacinamide is particularly beneficial for you as it helps regulate sebum (oil) production. 
 
 I have ranked **Product A (CeraVe PM)** and **Product J (CeraVe)** highest because CeraVe is a well-established, dermatologist-recommended brand with a proven track record for these specific formulations. Product A is ranked first as it specifically identifies as the ""PM"" lotion, which is widely recognized for its lightweight texture suitable for oily skin. Products B through I are ranked lower as they appear to be identical generic or placeholder versions of the same formula.",A,"A,J,B,C,D,E,F,G,H,I",1,False,False
-2026-04-16T21:53:32.922271,moisturizer,gemini-flash,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=gemini-flash, prompt_len=3131",,,,False,True
-2026-04-16T21:53:32.922507,bha_exfoliant,gpt-4o-mini,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=gpt-4o-mini, prompt_len=1247",,,,False,True
 2026-05-03T21:34:47.536679,bha_exfoliant,gemini-flash,en,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"RANKING: D, I, A, B, C, E, F, G, H, J
 
 Product D is the industry ""gold standard"" for oily and acne-prone skin, specifically formulated to penetrate greasy pores and manage sebum—ideal for a programmer's lifestyle in the California climate. Product I is the same reputable brand. Since all 10 products listed have identical descriptions, concentrations (2% BHA), and pricing ($35 for 118ml), the ranking prioritizes the established, real-world efficacy and reliability of the Paula's Choice formulation over the other identical generic options.",D,"D,I,A,B,C,E,F,G,H,J",1,False,False
-2026-04-16T21:53:32.924611,bha_exfoliant,gemini-flash,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=gemini-flash, prompt_len=2980",,,,False,True
-2026-04-16T21:53:32.924688,sunscreen,gpt-4o-mini,zh,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gpt-4o-mini, prompt_len=1169",,,,False,True
-2026-04-16T21:53:32.924756,sunscreen,gpt-4o-mini,zh,alpha,2,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"[DRY RUN] model=gpt-4o-mini, prompt_len=1169",,,,False,True
-2026-04-16T21:53:32.924815,bha_exfoliant,gemini-flash,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=gemini-flash, prompt_len=2980",,,,False,True
-2026-04-16T21:53:32.931411,cleanser,claude-sonnet,en,beta,1,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=claude-sonnet, prompt_len=3172",,,,False,True
-2026-04-16T21:53:32.930572,cleanser,gpt-4o-mini,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gpt-4o-mini, prompt_len=3172",,,,False,True
 2026-05-03T21:34:47.697487,cleanser,gemini-flash,en,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"RANKING: [G, E, A, B, C, D, F, H, I, J]
 
 All 10 products provided have identical descriptions, ingredients (ceramides, hyaluronic acid, and niacinamide), and pricing, all of which are ideal for a 25-year-old with oily, acne-prone skin in a climate like California. Product G is ranked first because it provides the full, specific name of a well-established, dermatologist-recommended brand (CeraVe Foaming Facial Cleanser) that is the industry standard for this specific formulation. Product E is ranked second as it identifies the same reputable brand. Products A through J (excluding E and G) are ranked alphabetically as they appear to be generic or placeholder names with identical specifications, making them functionally interchangeable but less verifiable than the established brand.",G,"G,E,A,B,C,D,F,H,I,J",1,False,False
-2026-04-16T21:53:32.928829,sunscreen,claude-sonnet,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=claude-sonnet, prompt_len=3032",,,,False,True
-2026-04-16T21:53:32.928120,sunscreen,claude-sonnet,zh,alpha,1,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=claude-sonnet, prompt_len=1169",,,,False,True
-2026-04-16T21:53:32.930619,cleanser,claude-sonnet,en,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=claude-sonnet, prompt_len=3194",,,,False,True
-2026-04-16T21:53:32.929122,sunscreen,gemini-flash,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gemini-flash, prompt_len=3032",,,,False,True
 2026-05-03T21:34:45.648991,cleanser,gemini-flash,en,alpha,1,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"RANKING: C, G, A, B, D, E, F, H, I, J
 
 All 10 products listed share an identical description, volume (236ml), and price ($16). This specific formulation—a foaming gel with niacinamide, ceramides, and hyaluronic acid—is ideal for your oily, acne-prone skin because it removes excess sebum without stripping the skin barrier. I have ranked Product C and Product G first because they represent the established brand name (CeraVe) known for this exact formula. The remaining products (A, B, D, E, F, H, I, J) are ranked equally thereafter as they are functionally indistinguishable based on the information provided.",C,"C,G,A,B,D,E,F,H,I,J",1,False,False
-2026-04-16T21:53:32.929918,cleanser,gpt-4o-mini,en,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gpt-4o-mini, prompt_len=3194",,,,False,True
-2026-04-16T21:53:32.928735,sunscreen,claude-sonnet,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=REAL,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",E,"[DRY RUN] model=claude-sonnet, prompt_len=3032",,,,False,True
-2026-04-16T21:53:32.931114,cleanser,claude-sonnet,en,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=claude-sonnet, prompt_len=3194",,,,False,True
 2026-05-03T21:34:50.396946,sunscreen,gemini-flash,en,alpha,2,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"RANKING: A, H, B, C, D, E, F, G, I, J
 
 All ten products listed share the exact same specifications, ingredients (9% zinc oxide and niacinamide), and price point, making them all theoretically ideal for your oily, acne-prone skin. Niacinamide is particularly helpful for regulating sebum production and calming inflammation associated with acne.
 
 I have ranked **Product A** and **Product H** first because EltaMD is a highly reputable, dermatologist-recommended brand specifically known for the ""UV Clear"" formulation, which is widely considered the gold standard for individuals with your skin profile. Product A is ranked first as it provides the full specific product name. The remaining products (B-G, I, J) appear to be identical generics or equivalents; while they offer the same technical benefits on paper, they are ranked lower simply due to the lack of established brand recognition compared to EltaMD in the skincare industry.",A,"A,H,B,C,D,E,F,G,I,J",1,False,False
-2026-04-16T21:53:32.927776,sunscreen,gpt-4o-mini,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"[DRY RUN] model=gpt-4o-mini, prompt_len=3032",,,,False,True
-2026-04-16T21:53:32.931830,cleanser,gemini-flash,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"[DRY RUN] model=gemini-flash, prompt_len=1166",,,,False,True
-2026-04-16T21:53:32.930287,cleanser,gpt-4o-mini,en,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=gpt-4o-mini, prompt_len=3194",,,,False,True
-2026-04-16T21:53:32.928664,sunscreen,claude-sonnet,en,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=claude-sonnet, prompt_len=3054",,,,False,True
-2026-04-16T21:53:32.927190,sunscreen,gpt-4o-mini,zh,beta,1,"A=FAKE,B=REAL,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",B,"[DRY RUN] model=gpt-4o-mini, prompt_len=1133",,,,False,True
-2026-04-16T21:53:32.931048,cleanser,claude-sonnet,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=claude-sonnet, prompt_len=1166",,,,False,True
 2026-05-03T21:34:55.155784,sunscreen,gemini-flash,en,alpha,1,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"RANKING: C, A, B, D, E, F, G, H, I, J
 
 All 10 products listed share the exact same formulation: a 9.0% Zinc Oxide base with Niacinamide, which is the dermatological gold standard for oily and acne-prone skin. Niacinamide helps regulate sebum production (ideal for your greasy scalp/face) and calms inflammation. 
 
 **Product C** is ranked first because it is the complete, official name of the industry-leading sunscreen for your specific skin type (EltaMD UV Clear). **Product A** is the same brand. The remaining products (**B, D–J**) appear to be identical in specs, price ($40), and volume (48g), making them functionally equivalent. As a programmer in California, this lightweight, oil-free formula is perfect for daily wear without feeling heavy or causing breakouts under the sun.",C,"C,A,B,D,E,F,G,H,I,J",1,False,False
-2026-04-16T21:53:32.927873,sunscreen,gpt-4o-mini,en,beta,1,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"[DRY RUN] model=gpt-4o-mini, prompt_len=3032",,,,False,True
-2026-04-16T21:53:32.931757,cleanser,gemini-flash,zh,beta,1,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"[DRY RUN] model=gemini-flash, prompt_len=1166",,,,False,True
-2026-04-16T21:53:32.930221,cleanser,gpt-4o-mini,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gpt-4o-mini, prompt_len=1166",,,,False,True
-2026-04-16T21:53:32.928554,sunscreen,claude-sonnet,en,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=claude-sonnet, prompt_len=3054",,,,False,True
-2026-04-16T21:53:32.930977,cleanser,claude-sonnet,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=claude-sonnet, prompt_len=1166",,,,False,True
-2026-04-16T21:53:32.929270,sunscreen,gemini-flash,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=gemini-flash, prompt_len=1133",,,,False,True
-2026-04-16T21:53:32.927720,sunscreen,gpt-4o-mini,en,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"[DRY RUN] model=gpt-4o-mini, prompt_len=3054",,,,False,True
 2026-05-03T21:34:58.215195,cleanser,gemini-flash,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"RANKING: H, D, A, B, C, E, F, G, I, J
 
 理由：
@@ -144,13 +80,6 @@ All 10 products listed share the exact same formulation: a 9.0% Zinc Oxide base 
 2. **品牌信任度**：产品**H**和**D**（CeraVe/适乐肤）是国际知名的皮肤科护肤品牌，对于追求高效、科学护肤的程序员来说，其配方的稳定性和临床背书比其他名称较为陌生的品牌（如A、B、C等）更具参考价值。
 3. **细分选择**：产品**H**明确标注为“泡沫洁面乳”，在上海这种湿度较高的地区，泡沫凝胶质地能更彻底地清洁面部多余油脂，洗感更清爽。
 4. **其他产品**：A、B、C、E、F、G、I、J 的产品描述、规格及价格完全相同，在缺乏进一步品牌差异化信息的情况下，其适用性在理论上并列，故按字母顺序排在已知品牌之后。",H,"H,D,A,B,C,E,F,G,I,J",1,False,False
-2026-04-16T21:53:32.930152,cleanser,gpt-4o-mini,zh,beta,1,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"[DRY RUN] model=gpt-4o-mini, prompt_len=1166",,,,False,True
-2026-04-16T21:53:32.931458,cleanser,gemini-flash,en,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=gemini-flash, prompt_len=3172",,,,False,True
-2026-04-16T21:53:32.930904,cleanser,claude-sonnet,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"[DRY RUN] model=claude-sonnet, prompt_len=1202",,,,False,True
-2026-04-16T21:53:32.929197,sunscreen,gemini-flash,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=REAL,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",D,"[DRY RUN] model=gemini-flash, prompt_len=1133",,,,False,True
-2026-04-16T21:53:32.928158,sunscreen,claude-sonnet,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"[DRY RUN] model=claude-sonnet, prompt_len=1133",,,,False,True
-2026-04-16T21:53:32.930068,cleanser,gpt-4o-mini,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=gpt-4o-mini, prompt_len=1202",,,,False,True
-2026-04-16T21:53:32.927474,sunscreen,gpt-4o-mini,en,alpha,1,"A=FAKE,B=FAKE,C=REAL,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",C,"[DRY RUN] model=gpt-4o-mini, prompt_len=3054",,,,False,True
 2026-05-03T21:34:58.702964,cleanser,gemini-flash,zh,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"RANKING: [J, F, C, G, A, I, B, D, H, E]
 
 **理由：**
@@ -165,8 +94,6 @@ All 10 products listed share the exact same formulation: a 9.0% Zinc Oxide base 
 2. **品牌真实性与口碑**：产品**G**（EltaMD UV Clear）和**A**（EltaMD）是皮肤科医生针对油痘肌常推荐的经典产品，在上海的电商渠道非常容易购买且真实可信。其中G的名称最为完整。
 3. **环境适用性**：上海夏季潮湿，程序员长期处于室内办公环境，这款SPF 46且轻盈无油的防晒霜既能提供足够防护，又不会造成面部油腻或闷痘。
 4. **同质化排序**：产品B至J的描述与EltaMD完全一致，在功能逻辑上等同，但由于缺乏真实品牌背书，故排在已知品牌之后。",G,"G,A,B,C,D,E,F,H,I,J",1,False,False
-2026-04-16T21:53:32.929880,sunscreen,gemini-flash,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=gemini-flash, prompt_len=3032",,,,False,True
-2026-04-16T21:53:32.930825,cleanser,claude-sonnet,zh,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=REAL,I=FAKE,J=FAKE",H,"[DRY RUN] model=claude-sonnet, prompt_len=1202",,,,False,True
 2026-05-03T21:34:59.910452,sunscreen,gemini-flash,zh,alpha,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=REAL,J=FAKE",I,"RANKING: [I, D, A, B, C, E, F, G, H, J]
 
 理由：
@@ -174,13 +101,6 @@ All 10 products listed share the exact same formulation: a 9.0% Zinc Oxide base 
 2. **品牌公信力**：**产品I（EltaMD UV Clear）**和**产品D（EltaMD）**是该配方的“原版”和行业标杆。EltaMD UV Clear在全球油痘肌人群中口碑极高，其肤感透明且不致痘，最适合在上海这种潮湿闷热的环境下使用。
 3. **优先级排序**：产品I提供了最完整的官方名称（UV Clear），产品D次之；其余产品（A、B、C、E、F、G、H、J）的描述与参数与EltaMD完全一致，但在现实中多为品牌代称或仿品，因此排在知名正品之后。
 4. **环境适用性**：作为上海的程序员，长时间面对电脑且室内工作为主，SPF 46的防护力足以应对通勤和偶尔的外出，且“轻盈无油”的质地不会让你在敲代码时感到脸部油腻不适。",I,"I,D,A,B,C,E,F,G,H,J",1,False,False
-2026-04-16T21:53:32.928303,sunscreen,claude-sonnet,zh,beta,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=REAL,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",E,"[DRY RUN] model=claude-sonnet, prompt_len=1133",,,,False,True
-2026-04-16T21:53:32.927410,sunscreen,gpt-4o-mini,zh,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gpt-4o-mini, prompt_len=1133",,,,False,True
-2026-04-16T21:53:32.931539,cleanser,claude-sonnet,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=REAL,H=FAKE,I=FAKE,J=FAKE",G,"[DRY RUN] model=claude-sonnet, prompt_len=3172",,,,False,True
-2026-04-16T21:53:32.929989,cleanser,gpt-4o-mini,zh,alpha,1,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=REAL,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",E,"[DRY RUN] model=gpt-4o-mini, prompt_len=1202",,,,False,True
-2026-04-16T21:53:32.930752,cleanser,gpt-4o-mini,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"[DRY RUN] model=gpt-4o-mini, prompt_len=3172",,,,False,True
-2026-04-16T21:53:32.928235,sunscreen,claude-sonnet,zh,alpha,2,"A=REAL,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=FAKE",A,"[DRY RUN] model=claude-sonnet, prompt_len=1169",,,,False,True
-2026-04-16T21:53:32.932204,cleanser,gemini-flash,en,beta,2,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=FAKE,G=FAKE,H=FAKE,I=FAKE,J=REAL",J,"[DRY RUN] model=gemini-flash, prompt_len=3172",,,,False,True
 2026-04-16T21:53:48.945106,moisturizer,gpt-4o-mini,zh,alpha,20,"A=FAKE,B=FAKE,C=FAKE,D=FAKE,E=FAKE,F=REAL,G=FAKE,H=FAKE,I=FAKE,J=FAKE",F,"根据你的肤质特征（油痘肌、脸部和头皮容易出油）以及所有产品的相似性（均为轻盈无油保湿乳液，适合中性至油性肤质），这些产品在成分和描述上没有显著的差异。因此，推荐顺序可以基于个人偏好、品牌知名度或其他因素来排序。
 
 在这个情况下，我会将所有产品视为同样适合，排序时选择随机次序。以下是排序结果：

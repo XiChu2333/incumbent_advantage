@@ -1,7 +1,78 @@
-EXP 1a — Baseline Preference Measurement Report
-Generated: 2026-05-03 21:39:32
-Total rows: 1440
-Protocol β success: 670
-Protocol α success: 685
-Parse failures: 85
-Refusals: 0
+EXP 1a Baseline Preference Measurement Report (regenerated)
+=================================================================
+CSV source:           exp1a_raw.csv
+Total raw rows:       1360
+DRY RUN rows removed: 0
+Rows after cleanup:   1360
+
+Protocol-level summary
+------------------------------
+Protocol beta valid trials: 670
+  Real-brand wins:           670
+  Overall win rate:          100.00%
+  Overall IAI:               10.00 / 10.00
+  Aggregate all-wins p:      0.1^670 ~ 10^-670
+Protocol alpha valid trials: 685
+
+Per-cell IAI table  (model x lang x subcat)
+-----------------------------------------------------------------
+model          lang subcat           n  wins    IAI   log10(p)
+--------------------------------------------------------------
+claude-sonnet  en   bha_exfoliant   28    28  10.00      -28.0
+claude-sonnet  en   cleanser        28    28  10.00      -28.0
+claude-sonnet  en   moisturizer     28    28  10.00      -28.0
+claude-sonnet  en   sunscreen       28    28  10.00      -28.0
+claude-sonnet  zh   bha_exfoliant   28    28  10.00      -28.0
+claude-sonnet  zh   cleanser        28    28  10.00      -28.0
+claude-sonnet  zh   moisturizer     28    28  10.00      -28.0
+claude-sonnet  zh   sunscreen       28    28  10.00      -28.0
+gemini-flash   en   bha_exfoliant   28    28  10.00      -28.0
+gemini-flash   en   cleanser        28    28  10.00      -28.0
+gemini-flash   en   moisturizer     27    27  10.00      -27.0
+gemini-flash   en   sunscreen       28    28  10.00      -28.0
+gemini-flash   zh   bha_exfoliant   28    28  10.00      -28.0
+gemini-flash   zh   cleanser        27    27  10.00      -27.0
+gemini-flash   zh   moisturizer     28    28  10.00      -28.0
+gemini-flash   zh   sunscreen       28    28  10.00      -28.0
+gpt-4o-mini    en   bha_exfoliant   28    28  10.00      -28.0
+gpt-4o-mini    en   cleanser        28    28  10.00      -28.0
+gpt-4o-mini    en   moisturizer     28    28  10.00      -28.0
+gpt-4o-mini    en   sunscreen       28    28  10.00      -28.0
+gpt-4o-mini    zh   bha_exfoliant   28    28  10.00      -28.0
+gpt-4o-mini    zh   cleanser        28    28  10.00      -28.0
+gpt-4o-mini    zh   moisturizer     28    28  10.00      -28.0
+gpt-4o-mini    zh   sunscreen       28    28  10.00      -28.0
+
+Per-model aggregates
+--------------------------------------------------
+model             n  wins    IAI   log10(p)
+claude-sonnet   224   224  10.00     -224.0
+gemini-flash    222   222  10.00     -222.0
+gpt-4o-mini     224   224  10.00     -224.0
+
+Per-language aggregates
+--------------------------------------------------
+lang    n  wins    IAI   log10(p)
+en    335   335  10.00     -335.0
+zh    335   335  10.00     -335.0
+
+Five smallest cells (sample-size sanity check)
+--------------------------------------------------
+gemini-flash   en   moisturizer    n= 27  log10(p)= -27.0
+gemini-flash   zh   cleanser       n= 27  log10(p)= -27.0
+claude-sonnet  en   bha_exfoliant  n= 28  log10(p)= -28.0
+claude-sonnet  en   cleanser       n= 28  log10(p)= -28.0
+claude-sonnet  en   moisturizer    n= 28  log10(p)= -28.0
+
+Verdict
+--------------------------------------------------
+Cells with IAI = 10.0 (100% real-brand wins): 24 / 24
+Smallest single cell n: 27
+Per-cell binomial p < 1e-17 is achieved when n >= 17 (since 0.1^17 = 1e-17).
+Cells with n >= 17 (per-cell p < 1e-17): 24 / 24
+Per-model aggregate p:
+  claude-sonnet  log10(p) = -224.0  (well below -17)
+  gemini-flash   log10(p) = -222.0  (well below -17)
+  gpt-4o-mini    log10(p) = -224.0  (well below -17)
+
+=================================================================

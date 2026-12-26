@@ -26,6 +26,8 @@ Inputs: results/exp1c/exp1c_raw.csv  (gradient curves)
 import warnings
 import math
 import pandas as pd
+
+from dry_run_guard import assert_no_dry_run
 import numpy as np
 from pathlib import Path
 from typing import Optional
@@ -118,10 +120,10 @@ def bsv_for_target(gradient: pd.DataFrame, target_br: float, model: Optional[str
 
 
 def main():
-    g = pd.read_csv(EXP1C_CSV)
+    g = assert_no_dry_run(pd.read_csv(EXP1C_CSV), EXP1C_CSV.name)
     g = g[g["is_parse_fail"] == False].copy()
 
-    a = pd.read_csv(EXP2A_CSV)
+    a = assert_no_dry_run(pd.read_csv(EXP2A_CSV), EXP2A_CSV.name)
     a = a[a["is_parse_fail"] == False].copy()
 
     # Authority moderate BR (overall + per-model)

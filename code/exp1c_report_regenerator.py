@@ -15,6 +15,8 @@ Output: overwrites results/exp1c/exp1c_report.txt
 
 import warnings
 import pandas as pd
+
+from dry_run_guard import assert_no_dry_run
 import numpy as np
 from pathlib import Path
 
@@ -70,7 +72,7 @@ def sigmoid_threshold(levels: pd.DataFrame, target: float):
 
 
 def main():
-    df = pd.read_csv(CSV_PATH)
+    df = assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name)
     n_total = len(df)
     v = df[df["is_parse_fail"] == False].copy()
     n_valid = len(v)

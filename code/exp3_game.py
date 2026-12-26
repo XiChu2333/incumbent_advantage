@@ -1232,6 +1232,9 @@ def main():
 
     if args.dry_run:
         CONFIG["dry_run"] = True
+        if CONFIG["dry_run"]:
+            # Dry-run replies are simulated, not model output: keep them out of the real results folder.
+            CONFIG["output_dir"] = str(CONFIG["output_dir"]).rstrip("/\\") + "_dryrun"
         print("🔧 DRY RUN MODE — no API calls")
 
     if args.fresh:

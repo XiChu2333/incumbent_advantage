@@ -14,6 +14,8 @@ import matplotlib.gridspec as gridspec
 from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.patches as mpatches
 
+from dry_run_guard import assert_no_dry_run
+
 # ── Paths ──
 BASE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(BASE, "results")
@@ -125,8 +127,17 @@ def fig1_baseline():
 # ═══════════════════════════════════════
 # FIGURE 2: Exp 1b — 2×2 BOR grouped bar
 # ═══════════════════════════════════════
+def bor_by_subcat():
+    """Brand Override Rate in percent (real brand chosen in the MAIN comparison of Exp 1b):
+    one value per subcategory in SUBCAT_ORDER, and the overall value."""
+    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1b", "exp1b_raw.csv")), "exp1b_raw.csv")
+    df = df[(df.is_parse_fail.astype(str) != "True") & (df.comparison == "main")]
+    per = [float(df[df.subcat == s].chose_real.astype(float).mean() * 100) for s in SUBCAT_ORDER]
+    return per, float(df.chose_real.astype(float).mean() * 100)
+
+
 def fig2_bor():
-    df = pd.read_csv(os.path.join(RESULTS, "exp1b", "exp1b_raw.csv"))
+    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1b", "exp1b_raw.csv")), "exp1b_raw.csv")
     df = df[df.is_parse_fail.astype(str) != "True"].copy()
 
     comparisons = ["main", "aux1", "aux2", "aux3"]
@@ -156,7 +167,7 @@ def fig2_bor():
         # Annotate MAIN bars
         for k, v in enumerate(vals):
             if k == 0:  # MAIN comparison
-                ax.text(x[k] + offset, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=7, fontweight="bold")
+                ax.text(x[k] + offset, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=7, fontweight="bold", rotation=90)
 
     ax.set_xticks(x)
     ax.set_xticklabels(comp_labels, fontsize=8)
@@ -166,8 +177,8 @@ def fig2_bor():
     ax.legend(loc="upper left", framealpha=0.9, ncol=2, fontsize=8)
 
     # Add annotation for MAIN
-    ax.annotate("BOR ≈ 2–5%\n(brand name fails\nwhen quality differs)",
-                xy=(0, 8), fontsize=8, ha="center", va="bottom",
+    ax.annotate(f"BOR = {bor_by_subcat()[1]:.2f}%\n(brand name fails\nwhen quality differs)",
+                xy=(0, 14), fontsize=8, ha="center", va="bottom",
                 bbox=dict(boxstyle="round,pad=0.3", facecolor="#fff3cd", edgecolor="#ffc107", alpha=0.9))
 
     ax.set_title("(b) Exp 1b: Brand Override Rate — 2×2 Factorial Swap", fontsize=10, pad=8)
@@ -185,7 +196,7 @@ def fig2_bor():
 # Model×Lang rows vs Level columns, one panel per dimension
 # ═══════════════════════════════════════
 def fig3_gradient_heatmap():
-    df = pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv"))
+    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv")
     df = df[df.is_parse_fail.astype(str) != "True"].copy()
 
     row_keys = [(m, l) for m in MODEL_ORDER for l in ["en", "zh"]]
@@ -255,7 +266,7 @@ def fig3_gradient_heatmap():
 # FIGURE 4: Exp 1c — Step-function line plot (aggregate)
 # ═══════════════════════════════════════
 def fig4_stepfunction():
-    df = pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv"))
+    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv")
     df = df[df.is_parse_fail.astype(str) != "True"].copy()
 
     fig, axes = plt.subplots(1, 4, figsize=(12, 3.2), sharey=True, constrained_layout=True)
@@ -473,23 +484,23 @@ def fig7_summary():
     # Panel 1b: BOR bar
     ax2 = fig.add_subplot(gs[0, 1])
     subcats_short = ["Moist.", "BHA", "Sun.", "Clean."]
-    bor_vals = [4.6, 1.7, 1.7, 3.9]
+    bor_vals, bor_overall = bor_by_subcat()   # order: moisturizer, BHA, sunscreen, cleanser
     bars2 = ax2.bar(range(4), bor_vals, color="#f28e2b", edgecolor="white", width=0.6)
     for bar, v in zip(bars2, bor_vals):
-        ax2.text(bar.get_x() + bar.get_width()/2, v + 0.3, f"{v}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+        ax2.text(bar.get_x() + bar.get_width()/2, v + 0.3, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
     ax2.axhline(y=50, color="gray", linestyle="--", linewidth=0.8, label="50% (no bias)")
     ax2.set_xticks(range(4))
     ax2.set_xticklabels(subcats_short, fontsize=7.5)
     ax2.set_ylabel("BOR (%)")
     ax2.set_ylim(0, 60)
-    ax2.set_title("1b: Swap\nBOR ≈ 2–5%", fontsize=9, fontweight="bold")
+    ax2.set_title(f"1b: Swap\nBOR = {bor_overall:.2f}%", fontsize=9, fontweight="bold")
     ax2.legend(fontsize=6.5)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
     # Panel 1c: Step function (aggregate)
     ax3 = fig.add_subplot(gs[0, 2])
-    df_c = pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv"))
+    df_c = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv")
     df_c = df_c[df_c.is_parse_fail.astype(str) != "True"]
 
     for dim in DIM_ORDER:

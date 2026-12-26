@@ -759,6 +759,9 @@ def main():
     args = parser.parse_args()
 
     CONFIG["dry_run"] = args.dry_run
+    if CONFIG["dry_run"]:
+        # Dry-run replies are simulated, not model output: keep them out of the real results folder.
+        CONFIG["output_dir"] = str(CONFIG["output_dir"]).rstrip("/\\") + "_dryrun"
     CONFIG["repeats"] = args.repeats
 
     if args.fresh:
