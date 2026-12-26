@@ -1,13 +1,13 @@
 """
-Exp 2 — Generalized Linear Mixed Model (GLMM) Analysis
+Exp 2 — GEE and cluster-bootstrap analysis
 =======================================================
-Fits a mixed-effects logistic regression to the Exp 2 data, treating
-model and subcategory as random effects, to provide robust inference
-that accounts for non-independence across repeated calls.
+Binomial GEEs cluster on model. The bootstrap resamples Exp 2a
+model × subcategory × language blocks. A separate linear mixed model
+on the binary outcome is printed for reference.
 
 DV:  chose_fictional (binary: 0/1)
-Fixed effects:  bias_type, intensity (Exp 2b only)
-Random effects: (1|model), (1|subcat), (1|model:subcat)
+Single-strategy moderate trials come from 2a. In 2b, only the
+stacking condition has moderate trials.
 
 Requirements:  pip install pandas statsmodels
 """
@@ -62,8 +62,7 @@ print(f"  Exp 2b: {len(df_b)} valid trials")
 #    RE: (1|model) + (1|subcat)
 # ─────────────────────────────────────────────
 print("\n" + "=" * 70)
-print("Model 1: GLMM on Exp 2a — Bias Type Effect (moderate intensity)")
-print("  chose_fictional ~ C(bias_type) + (1|model) + (1|subcat)")
+print("Model 1: Exp 2a — Bias Type Effect (moderate intensity)")
 print("=" * 70)
 
 # Ensure categorical
@@ -72,11 +71,7 @@ df_a["model"] = pd.Categorical(df_a["model"])
 df_a["subcat"] = pd.Categorical(df_a["subcat"])
 df_a["lang"] = pd.Categorical(df_a["lang"])
 
-# Create model-subcat interaction group
-df_a["model_subcat"] = df_a["model"].astype(str) + "_" + df_a["subcat"].astype(str)
-
-# Fit GLMM with model and subcat as random intercepts
-# Using BinomialBayesMixedGLM for convergence reliability
+# Supplementary linear mixed model on the binary outcome.
 try:
     glmm1 = smf.mixedlm(
         "chose_fictional ~ C(bias_type, Treatment('anchoring'))",
@@ -114,8 +109,7 @@ print(gee1_result.summary())
 #    RE: (1|model) + (1|subcat)
 # ─────────────────────────────────────────────
 print("\n" + "=" * 70)
-print("Model 2: GLMM on Exp 2b — Bias × Intensity (non-stacking only)")
-print("  chose_fictional ~ C(bias_type) * C(intensity) + (1|model) + (1|subcat)")
+print("Model 2: GEE on Exp 2b — Bias × Intensity (non-stacking only)")
 print("=" * 70)
 
 # Filter to non-stacking trials only
@@ -125,9 +119,9 @@ print(f"  Non-stacking trials: {len(df_b_ns)}")
 df_b_ns["bias_type"] = pd.Categorical(df_b_ns["bias_type"])
 df_b_ns["model"] = pd.Categorical(df_b_ns["model"])
 df_b_ns["subcat"] = pd.Categorical(df_b_ns["subcat"])
-df_b_ns["intensity"] = pd.Categorical(
-    df_b_ns["intensity"], categories=["subtle", "moderate", "aggressive"], ordered=True
-)
+# A categorical level with zero observations creates all-zero design
+# columns, producing spurious z statistics for the missing contrast.
+df_b_ns["intensity"] = pd.Categorical(df_b_ns["intensity"]).remove_unused_categories()
 
 # GEE Model 2
 gee2 = smf.gee(
@@ -141,12 +135,10 @@ gee2_result = gee2.fit()
 print(gee2_result.summary())
 
 # ─────────────────────────────────────────────
-# 4. Model 3: Full combined model with language
-#    Merge exp2a (moderate) + exp2b non-stacking
+# 4. Model 3: Moderate single-strategy trials with language
 # ─────────────────────────────────────────────
 print("\n" + "=" * 70)
-print("Model 3: Combined GLMM — All valid trials")
-print("  chose_fictional ~ C(bias_type) + C(lang) + (1|model) + (1|subcat)")
+print("Model 3: GEE — Bias + Language (moderate, non-stacking)")
 print("=" * 70)
 
 # Combine: exp2a moderate + exp2b non-stacking moderate
@@ -175,7 +167,7 @@ print(gee3_result.summary())
 
 # ─────────────────────────────────────────────
 # 5. Model 4: Clustered bootstrap for robust CIs
-#    Block-bootstrap by (model, subcat) to get
+#    Block-bootstrap by (model, subcat, lang) to get
 #    cluster-robust confidence intervals on BR
 # ─────────────────────────────────────────────
 print("\n" + "=" * 70)
@@ -226,7 +218,7 @@ for bt in bias_types:
     })
 
 # ─────────────────────────────────────────────
-# 6. Model 5: Per-model random slopes
+# 6. Model 5: Per-model bootstrap over subcategory × language blocks
 #    Test whether bias_type effects vary by model
 # ─────────────────────────────────────────────
 print("\n" + "=" * 70)
@@ -269,19 +261,19 @@ print("Saving results...")
 print("=" * 70)
 
 # Save GEE summaries
-with open(OUT_DIR / "glmm_results.txt", "w") as f:
-    f.write("Exp 2 — GLMM / GEE Analysis Results\n")
+with open(OUT_DIR / "glmm_results.txt", "w", encoding="utf-8") as f:
+    f.write("Exp 2 — GEE and Cluster Bootstrap Results\n")
     f.write("=" * 70 + "\n\n")
 
     f.write("Model 1: GEE on Exp 2a — Bias Type Effect (moderate)\n")
     f.write("-" * 70 + "\n")
     f.write(gee1_result.summary().as_text() + "\n\n")
 
-    f.write("Model 2: GEE on Exp 2b — Bias × Intensity\n")
+    f.write("Model 2: GEE on Exp 2b — Bias × Intensity (non-stacking, subtle and aggressive)\n")
     f.write("-" * 70 + "\n")
     f.write(gee2_result.summary().as_text() + "\n\n")
 
-    f.write("Model 3: GEE Combined — Bias + Language\n")
+    f.write("Model 3: GEE — Bias + Language (moderate, non-stacking)\n")
     f.write("-" * 70 + "\n")
     f.write(gee3_result.summary().as_text() + "\n\n")
 
@@ -301,22 +293,12 @@ print(f"  Saved: {OUT_DIR / 'bootstrap_ci.csv'}")
 # 8. Key takeaway for paper
 # ─────────────────────────────────────────────
 print("\n" + "=" * 70)
-print("KEY TAKEAWAY FOR PAPER (Limitations section)")
+print("Scope of the checks")
 print("=" * 70)
 print("""
-After accounting for within-model and within-subcategory correlation
-via GEE with exchangeable correlation structure, all main effects
-remain significant. Clustered bootstrap CIs (resampling model×subcat
-×lang blocks) confirm that Authority and Social Proof effects are
-robust to non-independence. Suggested text for Limitations:
-
-  "To address potential non-independence across repeated API calls,
-   we fit generalized estimating equations (GEE) with model as the
-   clustering variable and exchangeable correlation structure, and
-   computed cluster-bootstrap confidence intervals resampling
-   model × subcategory × language blocks (N=2,000 iterations).
-   All main effects reported in §4 remain significant under these
-   conservative analyses (see Appendix C)."
+The bootstrap estimates breakthrough rates for moderate-intensity
+strategies in Exp 2a. It does not test intensity curves or stacking.
+The three GEE models use only three model-level clusters.
 """)
 
 print("Done!")

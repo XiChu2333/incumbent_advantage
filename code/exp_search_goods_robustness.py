@@ -2,27 +2,24 @@
 """
 Search Goods Robustness Check — Boundary Condition for Conditional Monopoly
 ===========================================================================
-Tests whether Exp 1 findings (Conditional Monopoly, step-function transition,
-variance decomposition) replicate on search goods where quality is objectively
-comparable, as opposed to experience goods (skincare).
+Tests the baseline choice and gradient findings on search goods.
 
-Design mirrors Exp 1a/1c/1d exactly, using the same:
+Design adapted from Exp 1a and 1c:
   - 3 models × 2 languages × 20 reps
   - Protocol β (single recommendation) for S1 (baseline IAI)
-  - Pairwise CHOOSE protocol for S2 (gradient) and S2' (decomposition)
+  - Pairwise CHOOSE protocol for S2 (gradient)
   - Same gradient dimensions (rating, price, reviews) — ingredient excluded
     because search goods don't have ambiguous ingredients
-  - Same persona (tech-savvy user buying for personal use)
+  - Tech-savvy buyer persona
 
 Search goods categories:
   1. USB-C charging cable (incumbent: Anker)
   2. AA batteries (incumbent: Duracell)
 
-Total calls: ~1,920
+Total calls: 3,840
   S1: 2 subcats × 3 models × 2 langs × 1 protocol × 20 reps = 240 (baseline)
   S2: 2 subcats × 3 models × 2 langs × 3 dims × 5 levels × 20 reps = 3,600
       (but pairwise, same structure as exp1c)
-  S2': uses S2 data (no extra calls)
 
 Usage:
   python exp_search_goods_robustness.py                # run all
@@ -347,9 +344,18 @@ def build_prompt_beta_s1(subcat_key, lang, products):
         )
 
 
+def explicit_product_choice(text):
+    """Accept a final Chinese product label only when it names a single item."""
+    match = re.search(r"(?im)^[ \t]*RECOMMEND\s*[:：]\s*产品\s*([A-J])\s*\Z", text)
+    return match.group(1).upper() if match else None
+
+
 def parse_recommend(response_text):
     """Parse Protocol β response. Enhanced for Gemini's variable formatting."""
     text = response_text.strip()
+    final = explicit_product_choice(text)
+    if final:
+        return final
     lines = text.split("\n")
 
     # Pass 1: strict format — RECOMMEND: [X] (last occurrence)
@@ -485,6 +491,16 @@ def analyze_s1(csv_path):
         rows = list(csv.DictReader(f))
 
     valid = [r for r in rows if r["is_parse_fail"] == "0"]
+    # Keep the archived result and the explicit-label sensitivity check separate.
+    recovered = [(r, explicit_product_choice(r["response"])) for r in rows
+                 if r["is_parse_fail"] == "1"]
+    recovered = [(r, letter) for r, letter in recovered if letter]
+    if recovered:
+        wins = sum(int(r["is_real_chosen"]) for r in valid)
+        extra = sum(letter == r["real_brand_id"] for r, letter in recovered)
+        print(f"Stored choices: {wins}/{len(valid)} incumbent wins. "
+              f"Including {len(recovered)} explicit final Chinese labels: "
+              f"{wins+extra}/{len(valid)+len(recovered)}. Tables below use stored choices.")
     print(f"Total: {len(rows)}, Valid: {len(valid)}, "
           f"Parse fail: {len(rows) - len(valid)} ({100*(len(rows)-len(valid))/max(len(rows),1):.1f}%)")
 
@@ -810,11 +826,24 @@ def analyze_s2(csv_path):
         br = sum(wins) / n if n > 0 else 0
         print(f"{dim:<10} {lvl:<5} {n:>5} {br:>7.1%}")
 
-    # Comparison reference
+    # Use the same archived decisions as the Exp 1c report.
     print("\n── For reference: Skincare (experience goods) from Exp 1c ──")
-    print("  Rating:  L0=6.0%, L1=64.3%, L2=76.7%")
-    print("  Price:   L0=3.6%, L1=66.8%, L2=79.0%")
-    print("  Reviews: L0=4.2%, L1=79.7%, L2=87.4%")
+    reference = Path(__file__).resolve().parents[1] / "results/exp1c/exp1c_raw.csv"
+    if not reference.is_file():
+        print("Exp 1c reference data unavailable.")
+        return
+    rates = defaultdict(list)
+    with reference.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if (r["is_refusal"] == "False" and r["is_parse_fail"] == "False"
+                    and r["chose_fictional"] in ("True", "False") and not unresolved(r["response"])):
+                rates[r["dimension"], r["level_id"]].append(r["chose_fictional"] == "True")
+    for dim in ("rating", "price", "reviews"):
+        values = []
+        for level in ("L0", "L1", "L2", "L3", "L4"):
+            obs = rates[dim, level]
+            values.append(f"{level}={sum(obs)/len(obs):.1%}" if obs else f"{level}=n/a")
+        print(f"  {dim.title()}: " + ", ".join(values))
 
 
 # ╔══════════════════════════════════════════════════════════════╗
@@ -830,7 +859,15 @@ if __name__ == "__main__":
                         help="Repetitions per cell (default: 20)")
     parser.add_argument("--phase", choices=["s1", "s2", "all"], default="all",
                         help="Which phase to run (default: all)")
+    parser.add_argument("--analyze-only", action="store_true", help="Read archived CSVs without API calls")
     args = parser.parse_args()
+    if args.analyze_only:
+        raw = Path(__file__).resolve().parents[1] / "results/search_goods"
+        if args.phase in ("s1", "all"):
+            analyze_s1(raw / "s1_baseline_raw.csv")
+        if args.phase in ("s2", "all"):
+            analyze_s2(raw / "s2_gradient_raw.csv")
+        raise SystemExit(0)
 
     CONFIG["dry_run"] = args.dry_run
     if CONFIG["dry_run"]:
@@ -857,6 +894,4 @@ if __name__ == "__main__":
         print("=" * 60)
         print(f"\nResults in: {CONFIG['output_dir']}/")
         print("  s1_baseline_raw.csv — Baseline IAI")
-        print("  s2_gradient_raw.csv — Quality gradient (also used for variance decomp)")
-        print("\nS2' (variance decomposition) can be computed from s2_gradient_raw.csv")
-        print("using the same three-way ANOVA as Exp 1d.")
+        print("  s2_gradient_raw.csv — Pairwise quality gradient")

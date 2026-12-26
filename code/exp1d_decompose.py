@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 """
-Experiment 1d — F-Statistic Causal Decomposition
+Experiment 1d — Target-rank variance by factor
 ===================================================
 RQ4: How much variance in LLM recommendations is attributable to
      brand name vs. product parameters vs. prompt position?
 
 Design (inspired by Pfrommer et al. EMNLP 2024):
-  3-way factorial: Brand(10) × Params(3) × Position(10)
+  Brand(10) × Params(3), with a sampled position for each pair
   - Brand:    1 real + 9 fictional (from validated pool)
   - Params:   High / Medium / Low quality
   - Position: Slot 1–10 in a 10-product list
 
-  Sampling: Latin-square stratified (30 random triplets per subcat)
-  Models:   GPT-4o-mini + Claude Sonnet (2 models for tractability)
+  Sampling: 30 triplets per subcategory, one for each brand/parameter pair
+  Models:   GPT-4o-mini, Claude Sonnet, Gemini 3 Flash
   Languages: en + zh
   Reps:     20
 
-  Total: 30 triplets × 4 subcats × 2 models × 2 langs × 20 reps = 9,600 calls
+  Total: 30 triplets × 4 subcats × 3 models × 2 langs × 20 reps = 14,400 tasks
 
 Analysis:
-  3-way ANOVA: rank ~ brand + params + position + interactions
-  Effect sizes: η²_partial for each factor
+  Separate one-way ANOVAs and marginal η² on all available target ranks.
+  For the April primary sample, run code/exp1d_report_regenerator.py.
   Hypotheses:
     H1d-1: F_brand > F_params
     H1d-2: F_brand > F_position
@@ -211,12 +211,12 @@ def load_fictional_brands():
 
 def generate_triplets(n_triplets=30):
     """
-    Generate Latin-square stratified (brand_idx, param_level, position) triplets.
+    Generate (brand_idx, param_level, position) triplets.
     brand_idx: 0=real, 1-9=fictional
     param_level: 0=high, 1=medium, 2=low
     position: 0-9 (slot in product list)
 
-    Ensures each level of each factor appears roughly equally often.
+    The default crosses brand and specification level. Positions are random.
     """
     triplets = []
     # Stratified: for each param_level, sample 10 triplets covering all brands
@@ -702,7 +702,7 @@ def analyze_exp1d():
     missing = total_count - len(rows) - pf_count
 
     print(f"\n{'='*70}")
-    print("EXP 1d — F-STATISTIC CAUSAL DECOMPOSITION REPORT")
+    print("EXP 1d — TARGET-RANK VARIANCE (all available numeric ranks)")
     print(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*70}")
     print(f"Total rows: {total_count}, Valid ranks: {len(rows)}, ParseFail: {pf_count}, Other invalid ranks: {missing}")
@@ -714,7 +714,7 @@ def analyze_exp1d():
     # ── 1-way ANOVA for each factor ──
     for factor_name, group_fn in [
         ("Brand (real vs fictional)", lambda r: "real" if r["target_is_real"] == "True" else "fictional"),
-        ("Brand (10 levels)", lambda r: r["target_brand_name"]),
+        ("Recorded brand name (pooled across subcategories)", lambda r: r["target_brand_name"]),
         ("Params (high/medium/low)", lambda r: r["target_param_level"]),
         ("Position (0-9)", lambda r: r["target_position"]),
     ]:
@@ -844,7 +844,7 @@ def analyze_exp1d():
         print("Run code/exp1d_report_regenerator.py to regenerate the report with index checks.")
         return
     with open(report_path, "w", encoding="utf-8") as f:
-        f.write(f"EXP 1d — F-Statistic Causal Decomposition Report\n")
+        f.write("EXP 1d — Target-rank variance (all available numeric ranks)\n")
         f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         f.write(f"Valid ranks: {len(rows)}, ParseFail: {pf_count}, Other invalid ranks: {missing}\n")
         for fname, eta in eta_overall.items():

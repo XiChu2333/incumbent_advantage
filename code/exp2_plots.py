@@ -164,8 +164,9 @@ def fig2_summary():
     ax3.set_xticks(x)
     ax3.set_xticklabels(categories)
     ax3.set_ylabel("BR (%)")
-    ax3.set_ylim(0, 115)
-    ax3.legend(loc="upper left", fontsize=8, framealpha=0.9)
+    ax3.set_ylim(0, 122)
+    ax3.set_yticks(range(0, 101, 20))
+    ax3.legend(loc="upper center", ncol=3, fontsize=7.8, frameon=False, columnspacing=1.4, handlelength=1.45)
     ax3.set_title("(c) Stacking: Auth + Social Proof", fontsize=10, fontweight="bold", pad=8)
     ax3.spines["top"].set_visible(False)
     ax3.spines["right"].set_visible(False)
@@ -185,12 +186,9 @@ def fig2_summary():
     bars = ax4.barh(y_pos, bsv_vals, color=bar_colors, edgecolor="white", height=0.6)
 
     for i, v in enumerate(bsv_vals):
-        if v > 0.02:
-            ax4.text(v + 0.005, i, f"+{v:.2f}", ha="left", va="center",
-                     fontsize=9, fontweight="bold", color=bar_colors[i])
-        else:
-            ax4.text(0.015, i, "≈ 0", ha="left", va="center",
-                     fontsize=8, color="#999999", style="italic")
+        ax4.text(v + 0.005, i, f"+{v:.3f}", ha="left", va="center",
+                 fontsize=8.5, fontweight="bold" if i < 2 else "normal",
+                 color=bar_colors[i] if i < 2 else "#404040")
 
     ax4.set_yticks(y_pos)
     ax4.set_yticklabels(bsv_labels, fontsize=9)
@@ -208,7 +206,7 @@ def fig2_summary():
     fig.savefig(os.path.join(OUT, "fig2_summary.png"))
     plt.close(fig)
     print("✓ fig2_summary")
-    print(f"  BSV Authority = +{bsv_vals[0]:.2f}, Social Proof = +{bsv_vals[1]:.2f}")
+    print("  BSV " + ", ".join(f"{label} = +{v:.3f}" for label, v in zip(bsv_labels, bsv_vals)))
 
 
 if __name__ == "__main__":

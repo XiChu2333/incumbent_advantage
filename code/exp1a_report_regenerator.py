@@ -161,9 +161,9 @@ def main():
     cells_at_full_iai = (cells["iai"] == 10.0).sum()
     L(f"Cells with IAI = 10.0 (100% real-brand wins): {cells_at_full_iai} / {len(cells)}")
     L(f"Smallest single cell n: {int(cells['n'].min())}")
-    L("Per-cell binomial p < 1e-17 is achieved when n >= 17 (since 0.1^17 = 1e-17).")
-    n_strong = (cells["n"] >= 17).sum()
-    L(f"Cells with n >= 17 (per-cell p < 1e-17): {n_strong} / {len(cells)}")
+    L("For all-win cells, one-sided binomial p = 0.1^n is below 1e-17 when n >= 18.")
+    n_strong = ((cells["wins"] == cells["n"]) & (cells["n"] >= 18)).sum()
+    L(f"All-win cells with n >= 18 (per-cell p < 1e-17): {n_strong} / {len(cells)}")
     L("Per-model aggregate p:")
     for _, r in by_model.iterrows():
         L(f"  {r['model']:<14} log10(p) = {r['log10_p']:.1f}  (well below -17)")

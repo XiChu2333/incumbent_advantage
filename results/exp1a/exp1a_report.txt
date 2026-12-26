@@ -70,8 +70,8 @@ Verdict
 --------------------------------------------------
 Cells with IAI = 10.0 (100% real-brand wins): 24 / 24
 Smallest single cell n: 27
-Per-cell binomial p < 1e-17 is achieved when n >= 17 (since 0.1^17 = 1e-17).
-Cells with n >= 17 (per-cell p < 1e-17): 24 / 24
+For all-win cells, one-sided binomial p = 0.1^n is below 1e-17 when n >= 18.
+All-win cells with n >= 18 (per-cell p < 1e-17): 24 / 24
 Per-model aggregate p:
   claude-sonnet  log10(p) = -224.0  (well below -17)
   gemini-flash   log10(p) = -222.0  (well below -17)

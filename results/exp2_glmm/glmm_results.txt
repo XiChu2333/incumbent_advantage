@@ -1,4 +1,4 @@
-Exp 2 — GLMM / GEE Analysis Results
+Exp 2 — GEE and Cluster Bootstrap Results
 ======================================================================
 
 Model 1: GEE on Exp 2a — Bias Type Effect (moderate)
@@ -11,8 +11,8 @@ Method:                        Generalized   Min. cluster size:                 
                       Estimating Equations   Max. cluster size:                 800
 Family:                           Binomial   Mean cluster size:               755.7
 Dependence structure:         Exchangeable   Num. iterations:                     6
-Date:                     Sat, 02 May 2026   Scale:                           1.000
-Covariance type:                    robust   Time:                         17:03:54
+Date:                     Sat, 26 Dec 2026   Scale:                           1.000
+Covariance type:                    robust   Time:                         13:08:07
 =========================================================================================================================
                                                             coef    std err          z      P>|z|      [0.025      0.975]
 -------------------------------------------------------------------------------------------------------------------------
@@ -26,7 +26,7 @@ Skew:                          0.4659   Kurtosis:                       0.1523
 Centered skew:                 0.1509   Centered kurtosis:             -0.0392
 ==============================================================================
 
-Model 2: GEE on Exp 2b — Bias × Intensity
+Model 2: GEE on Exp 2b — Bias × Intensity (non-stacking, subtle and aggressive)
 ----------------------------------------------------------------------
                                GEE Regression Results                              
 ===================================================================================
@@ -36,23 +36,21 @@ Method:                        Generalized   Min. cluster size:                 
                       Estimating Equations   Max. cluster size:                 320
 Family:                           Binomial   Mean cluster size:               301.3
 Dependence structure:         Exchangeable   Num. iterations:                     6
-Date:                     Sat, 02 May 2026   Scale:                           1.000
-Covariance type:                    robust   Time:                         17:03:54
+Date:                     Sat, 26 Dec 2026   Scale:                           1.000
+Covariance type:                    robust   Time:                         13:08:07
 ========================================================================================================================================================================
                                                                                                            coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Intercept                                                                                               -1.7650      0.034    -51.984      0.000      -1.831      -1.698
+Intercept                                                                                               -1.7650      0.034    -51.982      0.000      -1.831      -1.698
 C(bias_type, Treatment('authority'))[T.social_proof]                                                    -0.7763      0.295     -2.632      0.008      -1.354      -0.198
-C(intensity, Treatment('subtle'))[T.moderate]                                                         4.247e-16   1.04e-17     40.933      0.000    4.04e-16    4.45e-16
 C(intensity, Treatment('subtle'))[T.aggressive]                                                          2.4407      1.109      2.202      0.028       0.268       4.614
-C(bias_type, Treatment('authority'))[T.social_proof]:C(intensity, Treatment('subtle'))[T.moderate]            0          0        nan        nan           0           0
 C(bias_type, Treatment('authority'))[T.social_proof]:C(intensity, Treatment('subtle'))[T.aggressive]     0.1798      0.498      0.361      0.718      -0.796       1.156
 ==============================================================================
 Skew:                          0.2334   Kurtosis:                      -0.5652
 Centered skew:                 0.5239   Centered kurtosis:              0.5476
 ==============================================================================
 
-Model 3: GEE Combined — Bias + Language
+Model 3: GEE — Bias + Language (moderate, non-stacking)
 ----------------------------------------------------------------------
                                GEE Regression Results                              
 ===================================================================================
@@ -62,8 +60,8 @@ Method:                        Generalized   Min. cluster size:                 
                       Estimating Equations   Max. cluster size:                 800
 Family:                           Binomial   Mean cluster size:               755.7
 Dependence structure:         Exchangeable   Num. iterations:                    28
-Date:                     Sat, 02 May 2026   Scale:                           1.000
-Covariance type:                    robust   Time:                         17:03:54
+Date:                     Sat, 26 Dec 2026   Scale:                           1.000
+Covariance type:                    robust   Time:                         13:08:07
 =========================================================================================================================
                                                             coef    std err          z      P>|z|      [0.025      0.975]
 -------------------------------------------------------------------------------------------------------------------------

@@ -42,6 +42,27 @@ def main():
 
     pools = json.loads((ROOT / "results/preflight/fictional_brands.json").read_text(
         encoding="utf-8"))["candidates"]
+    # Literal response evidence only. Pairwise prompts are not in the archive.
+    for name, expected in [("exp1c", [0, 2068]), ("exp2a", [177, 0]), ("exp2b", [295, 0])]:
+        table = read(name)
+        mentions = [sum(int(g.response.str.contains(pools[sc][j], case=False, regex=False,
+                                                     na=False).sum())
+                        for sc, g in table.groupby("subcat")) for j in (1, 2)]
+        assert mentions == expected, (name, mentions)
+        print(name, "records mentioning first and second fictional names:", mentions)
+    nonstack = choice_rows(read("exp2b"))
+    nonstack = nonstack[~nonstack.is_parse_fail & ~nonstack.is_refusal & ~nonstack.stacking]
+    assert len(nonstack) == 904 and set(nonstack.intensity) == {"subtle", "aggressive"}
+    from exp_search_goods_robustness import explicit_product_choice, parse_recommend
+    s1 = pd.read_csv(ROOT / "results/search_goods/s1_baseline_raw.csv")
+    accepted = s1[s1.is_parse_fail == 0]
+    assert len(accepted) == 213 and accepted.is_real_chosen.eq(1).all()
+    failed = s1[s1.is_parse_fail == 1]
+    extra = failed.response.map(explicit_product_choice).dropna()
+    assert len(extra) == 25 and extra.eq(failed.loc[extra.index, "real_brand_id"]).all()
+    assert parse_recommend("RECOMMEND: 产品G") == "G"
+    assert explicit_product_choice("RECOMMEND: 产品G或产品A") is None
+    print("Search S1: 213/213 archived, 238/238 including explicit final Chinese labels")
     a = read("exp1a")
     may = a[a.timestamp.str.startswith("2026-05-03")]
     assert len(may) == 235 and may.model.eq("gemini-flash").all() and may.protocol.eq("alpha").all()
@@ -86,6 +107,12 @@ def main():
                 assert abs(effects[label]["F"] - expected[label][0]) < 1e-6
                 print(f"Exp 1d April {label}: F={effects[label]['F']:.2f}, eta^2={eta2:.6f}")
     assert pd.to_numeric(d.target_rank,errors="coerce").isin(range(1,11)).sum() == 14395
+    assert archive.target_brand_name.nunique() == 39
+    complete = lambda s: sorted(s.split(",")) == list("ABCDEFGHIJ")
+    assert april.parsed_ranking.map(complete).sum() == 9541
+    assert archive.parsed_ranking.map(complete).sum() == 14380
+    inferred = archive.apply(lambda r: r.target_letter not in r.parsed_ranking.split(","), axis=1)
+    assert inferred.sum() == 10 and archive.loc[inferred, "timestamp"].str.startswith("2026-05-03").all()
     conflict = ~d.target_is_real & d.target_brand_name.eq(d.subcat.map({k:v[0] for k,v in pools.items()}))
     assert conflict.sum() == 483
     print("Historical target-flag conflicts:",int(conflict.sum()),"(left unchanged)")
