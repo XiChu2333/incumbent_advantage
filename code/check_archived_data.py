@@ -38,6 +38,19 @@ def main():
 
     pools = json.loads((ROOT / "results/preflight/fictional_brands.json").read_text(
         encoding="utf-8"))["candidates"]
+    a = read("exp1a")
+    may = a[a.timestamp.str.startswith("2026-05-03")]
+    assert len(may) == 235 and may.model.eq("gemini-flash").all() and may.protocol.eq("alpha").all()
+    assert len(a[a.protocol == "alpha"]) == 688
+    example = a.iloc[1]
+    assert example.timestamp.startswith("2026-05-03") and example.real_brand_id == "F"
+    assert "F=REAL" in example.product_order and "E=FAKE" in example.product_order
+    assert all(x in example.response for x in ("Product F (CeraVe PM)", "Product E (CeraVe)"))
+    beta = a[a.protocol == "beta"]
+    assert len(beta) == 672 and beta.timestamp.str.startswith("2026-04-").all()
+    valid = beta[~beta.is_parse_fail & ~beta.is_refusal]
+    assert len(valid) == 670 and valid.parsed_choice.eq(valid.real_brand_id).all()
+    print("Exp 1a: 235 affected rankings, 670/670 April single choices for the incumbent")
     for subcat, group in read("exp1b").groupby("subcat"):
         real, = group.real_brand.unique()
         pool = fictional_pool(pools[subcat], real, 9)
@@ -45,6 +58,18 @@ def main():
         assert group.fictional_brand.eq(pool[0]).all()
 
     d = read("exp1d")
+    example = d.iloc[9559]
+    assert example.timestamp.startswith("2026-05-03") and example.target_letter == "G"
+    assert all(x in example.response for x in ("Product A: CeraVe PM", "Product B: CeraVe Facial Moisturizer"))
+    april = d[d.timestamp.str.startswith("2026-04-")]
+    assert len(april) == 9545 and set(april.model) == {"claude-sonnet", "gpt-4o-mini"}
+    rank = pd.to_numeric(april.target_rank)
+    for col, expected in [("target_is_real", 0.0113410564), ("target_param_level", 0.8204666528),
+                          ("target_position", 0.0660513457)]:
+        between = rank.groupby(april[col]).transform("mean") - rank.mean()
+        eta2 = between.pow(2).sum() / (rank - rank.mean()).pow(2).sum()
+        assert abs(eta2 - expected) < 1e-9, col
+        print(f"Exp 1d April {col}: eta^2={eta2:.6f}")
     assert pd.to_numeric(d.target_rank,errors="coerce").isin(range(1,11)).sum() == 14395
     conflict = ~d.target_is_real & d.target_brand_name.eq(d.subcat.map({k:v[0] for k,v in pools.items()}))
     assert conflict.sum() == 483

@@ -128,14 +128,27 @@ def main():
         add(f"WARNING: {conflict.sum()} target names match the incumbent despite target_is_real=False.")
         add(f"These are included in {shifted} target names shifted by one index relative to the reference list.")
         add(f"Another {zero} index-zero targets are in the same affected batches. Their names alone cannot detect a shift.")
-        add("The archived CSV omits filler orders. The estimates below reproduce historical labels and ranks.")
+        add(f"Repeated incumbent names affected {shifted + zero} / {n_total} trials in the May 3 rerun.")
+        add("Archived replies identify the same brand on two products. Full prompts were not saved.")
+        add("Full-sample estimates use the original target flags and ranks.")
     add(f"Valid rows (N):       {n_valid}")
     add(f"Models tested:        {sorted(v['model'].unique())}")
     add(f"Subcategories:        {sorted(v['subcat'].unique())}")
     add(f"Languages:            {sorted(v['lang'].unique())}")
     add(f"Param levels:         {sorted(v['target_param_level'].unique())}")
-    add(f"Positions:            {sorted(v['target_position'].unique())}")
+    add(f"Positions:            {sorted(map(int, v['target_position'].unique()))}")
     add("")
+
+    april = v[v.timestamp.str.startswith("2026-04-")]
+    if conflict.any() and not april.empty:
+        add(f"April-only sensitivity (N={len(april)}, models: {', '.join(sorted(april.model.unique()))})")
+        for label, col in [("brand", "target_is_real"), ("params", "target_param_level"), ("position", "target_position")]:
+            groups = [g.target_rank.tolist() for _, g in april.groupby(col)]
+            effect = one_way_eta_sq(groups)
+            if effect is not None:
+                add(f"  {label:<10} eta^2 = {effect['eta_sq']:.6f}")
+        add("No Gemini observations remain in April. The following tables use the full archive.")
+        add("")
 
     add("Main effects (one-way ANOVA per factor) — overall")
     add("-" * 70)

@@ -44,6 +44,7 @@ Run these from the repository root. No model calls are needed.
 ~~~sh
 python -B code/check_archived_data.py
 python -B code/audit_exp1d_inputs.py
+python -B code/exp1a_report_regenerator.py
 python -B code/exp1b_report_regenerator.py
 python -B code/exp1c_report_regenerator.py
 python -B code/exp1c_english_only_table.py
@@ -54,11 +55,20 @@ python -B code/exp2b_report_regenerator.py
 
 The original CSV responses and stored parser outputs are preserved. The analysis excludes unresolved A/B format examples previously counted as A (4 in 1b, 5 in 1c, 1 in 2b, and 1 in search-goods S2). Exp 1b has 0/659 overrides. The four cells have zero within-cell variance, and there are no eligible responses for the memory probe. Exp 1c has 8,251 binary outcomes after 385 parse failures including the five examples, and four refusals. Linear BSV uses those choices. Nonlinear fits can vary with the numerical environment.
 
-The 1a, 1b and 1d loaders now exclude the incumbent from the candidate pool. The historical Exp 1d loader took the first nine names and prepended the incumbent. When the first name was already the incumbent this put the same brand in two slots and omitted the final alternative.
+### May 3 reruns in Experiments 1a and 1d
 
-In the archived May 3 Exp 1d batch, all 4,368 nonzero target indices name the preceding entry of the reference list. Of these, 483 have an incumbent name with a fictional target flag. Another 487 rows in the batch have target index zero, which cannot detect the shift from the target name alone. The CSV did not store the full prompt. The archived report retains the original outcomes and flags, with five nonnumeric ranks excluded. The separate Gemini rerun CSV covers the same 4,800 task keys as the main CSV.
+The historical loaders took the first nine entries of a list that already started with the incumbent, then added the incumbent again. Two products carried the same incumbent brand and the last fictional brand was omitted. The current 1a, 1b and 1d loaders exclude the incumbent from the candidate pool. The full prompts were not saved. The responses provide direct evidence of repeated names. Record numbers below exclude the CSV header.
+
+* **Exp 1a.** The May 3 rerun affected 235 of 688 ranking records (protocol alpha), all Gemini. In [record 2](results/exp1a/exp1a_raw.csv#L12-L17), Gemini names both "Product F (CeraVe PM)" and "Product E (CeraVe)" even though the order flags mark only F as real. IAI uses protocol beta exclusively. All 672 single-choice records date to April. The incumbent won all 670 valid choices (IAI 10.0).
+* **Exp 1d.** The affected batch contains 4,855 of 14,400 records (4,800 Gemini, 54 Claude, one GPT). In [record 9560](results/exp1d/exp1d_raw.csv#L209098-L209115), the response names two CeraVe products, A and B, while the target is G. All 4,368 nonzero target indices in the batch point to names one slot earlier in the reference list. This includes 483 incumbent names marked fictional. The other 487 targets have index zero and cannot reveal the duplicate through their target name alone. The separate Gemini rerun CSV covers the same 4,800 task keys as the main CSV.
+
+The [Exp 1d report](results/exp1d/exp1d_report.txt) retains 14,395 numeric rankings under the archived flags. With only the 9,545 April rankings (GPT and Claude), the separate one-way eta-squared estimates are 0.01134 for brand, 0.82047 for product parameters and 0.06605 for position. The full sample gives 0.01248, 0.82360 and 0.06455, respectively. The ordering is unchanged. The April comparison does not assess Gemini or isolate the effect of the duplicated name.
 
 To export the per-record checks without modifying the archive, run `python -B code/audit_exp1d_inputs.py --export exp1d_checks.csv` with a new file name. The reference names are for checking the design only. Changing a recorded brand name cannot recreate a response to a different product list.
+
+### Summary figures
+
+Run `python -B code/exp1_plots.py`, `python -B code/exp2_plots.py` and `python -B code/exp3_plots.py` from the repository root. Each script reads `results/` and writes to `figures/`. All three use Times New Roman when available and fall back to DejaVu Serif. Generate them on the same system for consistent typography.
 
 ## Languages
 

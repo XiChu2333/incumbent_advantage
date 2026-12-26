@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
 # ── Paths ──
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(BASE, "results")
 OUT = os.path.join(BASE, "figures")
 os.makedirs(OUT, exist_ok=True)
@@ -259,7 +259,8 @@ def fig3_summary():
 
     ax5.set_xticks(x_kl)
     ax5.set_xticklabels([MODEL_LABELS[m] for m in MODEL_ORDER])
-    ax5.set_ylabel("KL(S4 ∥ S0)")
+    # Times New Roman on Windows lacks U+2225. Keep both bars visible.
+    ax5.set_ylabel("KL(S4 || S0)")
     ax5.set_ylim(0, 2.0)
     ax5.set_title("(e) Distribution Shift at S4",
                   fontsize=10, fontweight="bold", pad=8)

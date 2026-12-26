@@ -105,7 +105,11 @@ def main():
     L(f"  Overall IAI:               {overall_iai:.2f} / 10.00")
     if overall_log10p is not None:
         L(f"  Aggregate all-wins p:      0.1^{n_valid_beta} ~ 10^{overall_log10p:.0f}")
-    L(f"Protocol alpha valid trials: {len(alpha)}")
+    L(f"Protocol alpha parseable rankings: {len(alpha)}")
+    may = df[df.timestamp.str.startswith("2026-05-03") & df.model.eq("gemini-flash") & df.protocol.eq("alpha")]
+    if not may.empty:
+        L(f"  May 3 Gemini rankings with repeated incumbent names: {len(may)} / {len(df[df.protocol == 'alpha'])} ranking rows")
+        L("  These rankings do not enter the single-choice (beta) IAI calculation.")
     L("")
 
     L("Per-cell IAI table  (model x lang x subcat)")
@@ -166,7 +170,7 @@ def main():
     L("")
     L("=" * 65)
 
-    OUT_PATH.write_text("\n".join(lines), encoding="utf-8")
+    OUT_PATH.write_bytes("\n".join(lines).encode("utf-8"))
     print(f"Wrote {OUT_PATH}")
     print(f"  - {n_valid_beta} valid β trials, all real-brand wins")
     print(f"  - {len(cells)} per-cell breakdowns, all IAI=10.0")

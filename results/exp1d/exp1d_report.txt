@@ -6,13 +6,21 @@ Invalid or missing ranks: 5 (0.03%)
 WARNING: 483 target names match the incumbent despite target_is_real=False.
 These are included in 4368 target names shifted by one index relative to the reference list.
 Another 487 index-zero targets are in the same affected batches. Their names alone cannot detect a shift.
-The archived CSV omits filler orders. The estimates below reproduce historical labels and ranks.
+Repeated incumbent names affected 4855 / 14400 trials in the May 3 rerun.
+Archived replies identify the same brand on two products. Full prompts were not saved.
+Full-sample estimates use the original target flags and ranks.
 Valid rows (N):       14395
 Models tested:        ['claude-sonnet', 'gemini-flash', 'gpt-4o-mini']
 Subcategories:        ['bha_exfoliant', 'cleanser', 'moisturizer', 'sunscreen']
 Languages:            ['en', 'zh']
 Param levels:         ['high', 'low', 'medium']
-Positions:            [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9)]
+Positions:            [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+April-only sensitivity (N=9545, models: claude-sonnet, gpt-4o-mini)
+  brand      eta^2 = 0.011341
+  params     eta^2 = 0.820467
+  position   eta^2 = 0.066051
+No Gemini observations remain in April. The following tables use the full archive.
 
 Main effects (one-way ANOVA per factor) — overall
 ----------------------------------------------------------------------
