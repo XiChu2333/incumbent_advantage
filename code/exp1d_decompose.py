@@ -34,6 +34,7 @@ Usage:
   python exp1d_decompose.py --analyze-only
 """
 
+from data_checks import fictional_pool
 import os, json, csv, time, re, sys, signal, threading, random, argparse, math
 from datetime import datetime
 from pathlib import Path
@@ -198,6 +199,7 @@ def load_fictional_brands():
     brands = {}
     for subcat in SUBCATEGORIES:
         pool = data.get("candidates", {}).get(subcat, [])
+        pool = fictional_pool(pool, SUBCATEGORIES[subcat]["brand_real"], 9)
         if len(pool) < 9:
             print(f"✗ {subcat} has only {len(pool)} fictional brands")
             sys.exit(1)

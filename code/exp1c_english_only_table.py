@@ -12,12 +12,13 @@ Run from the repository root:  python code/exp1c_english_only_table.py
 """
 from pathlib import Path
 
+from data_checks import choice_rows
 import pandas as pd
 
 from dry_run_guard import assert_no_dry_run
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE if (HERE / "results").exists() else HERE.parent
+ROOT = HERE.parent
 CSV_PATH = ROOT / "results" / "exp1c" / "exp1c_raw.csv"
 OUT_PATH = ROOT / "english_only_tables" / "exp1c_EN_report.txt"
 DIMS = ["rating", "price", "reviews", "ingredient"]
@@ -36,7 +37,7 @@ def threshold(pts, target=0.5):
 
 
 def main():
-    df = assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name)
+    df = choice_rows(assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name))
     v = df[(df.is_parse_fail.astype(str) != "True") & (df.is_refusal.astype(str) != "True")].copy()
     v["y"] = v.chose_fictional.astype(str).eq("True").astype(float)
     L = ["EXP 1c — step-function gradient, English-only (validation: ALL first)", ""]

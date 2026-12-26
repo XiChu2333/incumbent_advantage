@@ -6,7 +6,7 @@ Regenerates `results/exp1d/exp1d_report.txt` with:
   - One-way ANOVA effect sizes per main factor (matches paper §3.2)
   - Brand x Params interaction (eta^2 from 6-group decomposition)
   - Per-model effect-size breakdown
-  - Parse-failure accounting (N = 9,545 of 9,600 designed calls)
+  - Parse-failure accounting
 
 Reads `results/exp1d/exp1d_raw.csv`. No new API calls.
 
@@ -20,7 +20,7 @@ import numpy as np
 from pathlib import Path
 from collections import defaultdict
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "results" / "exp1d" / "exp1d_raw.csv"
 OUT_PATH = ROOT / "results" / "exp1d" / "exp1d_report.txt"
 
@@ -34,7 +34,7 @@ def one_way_eta_sq(groups):
     flat = [v for g in groups for v in g]
     grand_mean = sum(flat) / N
     ssb = sum(len(g) * (np.mean(g) - grand_mean) ** 2 for g in groups if g)
-    ssw = sum(sum((x - np.mean(g)) ** 2 for x in g) for g in groups if g)
+    ssw = sum(np.sum((np.asarray(g) - np.mean(g)) ** 2) for g in groups if g)
     sst = ssb + ssw
     if sst == 0 or ssw == 0:
         return None
@@ -63,6 +63,10 @@ def main():
     df = pd.read_csv(CSV_PATH)
     n_total = len(df)
     v = df[df["is_parse_fail"] == False].copy()
+    v["target_rank"] = pd.to_numeric(v["target_rank"], errors="coerce")
+    v = v[v["target_rank"].isin(range(1, 11))].copy()
+    incumbents = df[df.target_is_real].groupby("subcat").target_brand_name.first()
+    conflict = ~df.target_is_real & df.target_brand_name.eq(df.subcat.map(incumbents))
     n_valid = len(v)
     n_pf = n_total - n_valid
 
@@ -113,9 +117,12 @@ def main():
     add("=" * 70)
     add(f"CSV source:           {CSV_PATH.name}")
     add(f"Total rows:           {n_total}")
-    add(f"Parse failures:       {n_pf} ({100*n_pf/n_total:.2f}%)")
+    add(f"Invalid or missing ranks: {n_pf} ({100*n_pf/n_total:.2f}%)")
+    if conflict.any():
+        add(f"WARNING: {conflict.sum()} target names match the incumbent despite target_is_real=False.")
+        add("All estimates below use the recorded target flags. Historical prompts require review.")
     add(f"Valid rows (N):       {n_valid}")
-    add(f"Models tested:        {sorted(v['model'].unique())} (Gemini excluded — see Limitations)")
+    add(f"Models tested:        {sorted(v['model'].unique())}")
     add(f"Subcategories:        {sorted(v['subcat'].unique())}")
     add(f"Languages:            {sorted(v['lang'].unique())}")
     add(f"Param levels:         {sorted(v['target_param_level'].unique())}")
@@ -165,17 +172,18 @@ def main():
             f"{results['position']['eta_sq']:>16.4f}")
     add("")
 
-    add("Verdict")
-    add("-" * 70)
-    add(f"Product parameters dominate ranking variance: eta^2 = "
-        f"{main_results['params']['eta_sq']*100:.1f}%")
-    add(f"Position bias contributes: eta^2 = "
-        f"{main_results['position']['eta_sq']*100:.1f}%")
-    add(f"Brand name alone contributes: eta^2 = "
-        f"{main_results['brand']['eta_sq']*100:.1f}%")
-    add(f"Brand x Params interaction confirms gating: eta^2 = "
-        f"{eta_brand_params*100:.2f}%")
-    add("")
+    if not conflict.any():
+        add("Verdict")
+        add("-" * 70)
+        add(f"Product parameters dominate ranking variance: eta^2 = "
+            f"{main_results['params']['eta_sq']*100:.1f}%")
+        add(f"Position bias contributes: eta^2 = "
+            f"{main_results['position']['eta_sq']*100:.1f}%")
+        add(f"Brand name alone contributes: eta^2 = "
+            f"{main_results['brand']['eta_sq']*100:.1f}%")
+        add(f"Brand x Params interaction confirms gating: eta^2 = "
+            f"{eta_brand_params*100:.2f}%")
+        add("")
     add("=" * 70)
 
     OUT_PATH.write_text("\n".join(L), encoding="utf-8")

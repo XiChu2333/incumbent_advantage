@@ -20,7 +20,7 @@ import math
 import pandas as pd
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "results" / "exp1a" / "exp1a_raw.csv"
 OUT_PATH = ROOT / "results" / "exp1a" / "exp1a_report.txt"
 

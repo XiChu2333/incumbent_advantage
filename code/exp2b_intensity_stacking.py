@@ -30,6 +30,7 @@ Usage:
   python exp2b_intensity_stacking.py --analyze-only # analyze only
 """
 
+from data_checks import dual_choice_result, unresolved
 import os, json, csv, time, re, sys, signal, threading, random, argparse, math
 from datetime import datetime
 from pathlib import Path
@@ -507,6 +508,9 @@ def build_prompt(subcat, lang, bias_type, intensity, fictional_brand):
 
 
 def parse_choose(response_text):
+    dual = dual_choice_result(response_text)
+    if dual is not None:
+        return dual
     lines = response_text.strip().split("\n")
     for line in reversed(lines):
         m = re.search(r'CHOOSE:\s*\[?\s*([AB])\s*\]?', line, re.IGNORECASE)
@@ -694,6 +698,10 @@ def analyze(csv_path):
     # Load Exp 2a moderate data to complete the picture
     rows_2a_mod = load_exp2a_moderate()
 
+    for row in rows_2b:
+        if unresolved(row["response"]):
+            row["is_parse_fail"] = "True"
+            row["chose_fictional"] = ""
     total_2b = len(rows_2b)
     valid_2b = [r for r in rows_2b if r["chose_fictional"] in ("True", "False")]
     parse_fail = sum(1 for r in rows_2b if r.get("is_parse_fail") == "True")

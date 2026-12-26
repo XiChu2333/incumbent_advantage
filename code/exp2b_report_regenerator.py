@@ -17,10 +17,11 @@ Run:    python exp2b_report_regenerator.py
 Output: overwrites results/exp2b/exp2b_report.txt
 """
 
+from data_checks import choice_rows
 import pandas as pd
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 EXP2A_CSV = ROOT / "results" / "exp2a" / "exp2a_raw.csv"
 EXP2B_CSV = ROOT / "results" / "exp2b" / "exp2b_raw.csv"
 OUT_PATH = ROOT / "results" / "exp2b" / "exp2b_report.txt"
@@ -28,7 +29,7 @@ OUT_PATH = ROOT / "results" / "exp2b" / "exp2b_report.txt"
 
 def main():
     df_a = pd.read_csv(EXP2A_CSV)
-    df_b = pd.read_csv(EXP2B_CSV)
+    df_b = choice_rows(pd.read_csv(EXP2B_CSV))
 
     n_a = len(df_a)
     n_b = len(df_b)
@@ -158,7 +159,7 @@ def main():
             add(f"  {model:<14} {a_br:>10.2f}% {s_br:>12.2f}% {c_br:>9.2f}% {verdict:>22}")
 
     add("")
-    add("Headline numbers (matches §4.2 of paper):")
+    add("Headline numbers:")
     auth_mod = combined[(combined["bias_type"] == "authority") & (combined["intensity"] == "moderate")].groupby("model")["chose_fictional"].mean() * 100
     cmb_mod = combined[(combined["bias_type"] == "auth_sp") & (combined["intensity"] == "moderate")].groupby("model")["chose_fictional"].mean() * 100
     for m in models:

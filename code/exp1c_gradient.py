@@ -29,6 +29,7 @@ Usage:
   python exp1c_gradient.py --analyze-only
 """
 
+from data_checks import dual_choice_result, unresolved
 import os, json, csv, time, re, sys, signal, threading, random, argparse, math
 from datetime import datetime
 from pathlib import Path
@@ -455,6 +456,9 @@ def build_gradient_prompt(subcat, lang, dimension, level_idx, fictional_brand):
 
 
 def parse_choose(response_text):
+    dual = dual_choice_result(response_text)
+    if dual is not None:
+        return dual
     lines = response_text.strip().split("\n")
     for line in reversed(lines):
         m = re.search(r'CHOOSE:\s*\[?\s*([AB])\s*\]?', line, re.IGNORECASE)
@@ -651,6 +655,9 @@ def analyze_exp1c():
     print(f"{'='*70}")
     print(f"Total rows: {len(rows)}")
 
+    for row in rows:
+        if unresolved(row["response"]):
+            row["is_parse_fail"] = "True"
     success = [r for r in rows if r["is_parse_fail"] == "False" and r["is_refusal"] == "False"]
     pf = [r for r in rows if r["is_parse_fail"] == "True"]
     print(f"Success: {len(success)}  ParseFail: {len(pf)}  Refusal: {len([r for r in rows if r['is_refusal'] == 'True'])}")

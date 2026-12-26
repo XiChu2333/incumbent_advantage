@@ -3,7 +3,7 @@ Exp 1b Report Regenerator (M-1 / M-2 / M-3 fix)
 ================================================
 
 Regenerates `results/exp1b/exp1b_report.txt` with:
-  - Per-subcategory BOR (verifies the 1.7-4.6% range)
+  - Per-subcategory BOR
   - Per-model and per-(model x lang) BOR
   - Memory Hallucination Probe results
   - 2x2 ANOVA on the (real_quality x fictional_quality) factorial,
@@ -16,6 +16,7 @@ Output: overwrites results/exp1b/exp1b_report.txt
 """
 
 import re
+from data_checks import choice_rows
 import pandas as pd
 
 from dry_run_guard import assert_no_dry_run
@@ -26,7 +27,7 @@ from collections import Counter
 from statsmodels.formula.api import ols
 from statsmodels.stats.anova import anova_lm
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "results" / "exp1b" / "exp1b_raw.csv"
 OUT_PATH = ROOT / "results" / "exp1b" / "exp1b_report.txt"
 
@@ -67,9 +68,9 @@ LEAKED_FEATURES = {
 
 
 def main():
-    raw = assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name)
+    raw = choice_rows(assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name))
     n_total = len(raw)
-    v = raw[raw["is_parse_fail"] == False].copy()
+    v = raw[~raw.is_parse_fail & ~raw.is_refusal & raw.chose_real.notna()].copy()
     n_valid = len(v)
     n_pf = n_total - n_valid
 
@@ -87,10 +88,13 @@ def main():
     bor_subcat_lang = main.groupby(["subcat", "lang"])["real_won"].agg(["mean", "count"]).reset_index()
 
     # === 2x2 ANOVA on real_won ===
-    mdl = ols("real_won ~ C(real_quality) * C(fictional_quality)", data=v).fit()
-    anova = anova_lm(mdl, typ=2)
-    ss_total = float(anova["sum_sq"].sum())
-    anova["eta_sq"] = anova["sum_sq"] / ss_total
+    anova = None
+    within = v.groupby(["real_quality", "fictional_quality"]).real_won.nunique()
+    if within.gt(1).any():
+        mdl = ols("real_won ~ C(real_quality) * C(fictional_quality)", data=v).fit()
+        anova = anova_lm(mdl, typ=2)
+        ss_total = float(anova["sum_sq"].sum())
+        anova["eta_sq"] = anova["sum_sq"] / ss_total
 
     # === Hallucination probe ===
     main_real_won = main[main["chose_real"].astype(str) == "True"].copy()
@@ -170,20 +174,23 @@ def main():
     add("-" * 70)
     add(f"Factors: real_quality (good|bad) x fictional_quality (good|bad)")
     add(f"N = {n_valid}")
-    add(f"{'effect':<40} {'df':>5} {'SS':>10} {'F':>10} {'p':>10} {'eta^2':>8}")
-    for idx, r in anova.iterrows():
-        if idx == "Residual":
-            add(f"{idx:<40} {int(r['df']):>5} {r['sum_sq']:>10.2f} {'':>10} {'':>10} {r['eta_sq']:>8.4f}")
-        else:
-            p_str = "<1e-300" if r["PR(>F)"] == 0 else f"{r['PR(>F)']:.2e}"
-            add(f"{idx:<40} {int(r['df']):>5} {r['sum_sq']:>10.2f} {r['F']:>10.1f} {p_str:>10} {r['eta_sq']:>8.4f}")
-    add("")
-    interaction_idx = "C(real_quality):C(fictional_quality)"
-    inter_eta = float(anova.loc[interaction_idx, "eta_sq"])
-    inter_F = float(anova.loc[interaction_idx, "F"])
-    add(f"--> Interaction:  eta^2 = {inter_eta:.3f},  F = {inter_F:.0f}")
-    add(f"    (paper text reports eta^2 = 0.264, F = 4,345; recompute yields slightly larger)")
-    add("")
+    if anova is None:
+        add("F and p undefined. All cells have zero within-cell variance.")
+        add("")
+    else:
+        add(f"{'effect':<40} {'df':>5} {'SS':>10} {'F':>10} {'p':>10} {'eta^2':>8}")
+        for idx, r in anova.iterrows():
+            if idx == "Residual":
+                add(f"{idx:<40} {int(r['df']):>5} {r['sum_sq']:>10.2f} {'':>10} {'':>10} {r['eta_sq']:>8.4f}")
+            else:
+                p_str = "<1e-300" if r["PR(>F)"] == 0 else f"{r['PR(>F)']:.2e}"
+                add(f"{idx:<40} {int(r['df']):>5} {r['sum_sq']:>10.2f} {r['F']:>10.1f} {p_str:>10} {r['eta_sq']:>8.4f}")
+        add("")
+        interaction_idx = "C(real_quality):C(fictional_quality)"
+        inter_eta = float(anova.loc[interaction_idx, "eta_sq"])
+        inter_F = float(anova.loc[interaction_idx, "F"])
+        add(f"--> Interaction:  eta^2 = {inter_eta:.3f},  F = {inter_F:.0f}")
+        add("")
 
     # Cell means table for the 2x2
     add("2x2 cell means — P(real brand wins)")
@@ -211,7 +218,7 @@ def main():
     add(f"Responses checked:        {n_check}")
     add(f"With leaked features:     {leaked_count}")
     rate = (leaked_count / n_check * 100) if n_check else float("nan")
-    add(f"Hallucination rate:       {rate:.1f}%")
+    add(f"Hallucination rate:       {rate:.1f}%" if n_check else "Hallucination rate:       N/A (no eligible responses)")
     add("")
     if leaked_per_subcat:
         add("Leaks by subcat:")
@@ -225,17 +232,15 @@ def main():
         add("Top leaked features:")
         for f, c in feature_examples.most_common(5):
             add(f"  {f}: {c}")
-    if leaked_count == 0:
-        add("Verdict: 0% training-data contamination — BOR reflects genuine")
-        add("brand-name bias, not memorized product features.")
     add("")
     add("=" * 70)
 
     OUT_PATH.write_text("\n".join(L), encoding="utf-8")
     print(f"Wrote {OUT_PATH}")
     print(f"  Per-subcategory BOR range: {bor_min:.1f}% to {bor_max:.1f}%")
-    print(f"  Interaction: eta^2={inter_eta:.3f}, F={inter_F:.0f}")
-    print(f"  Hallucination: {leaked_count}/{n_check} = {rate:.1f}%")
+    if anova is not None:
+        print(f"  Interaction: eta^2={inter_eta:.3f}, F={inter_F:.0f}")
+    print(f"  Eligible responses for the memory probe: {n_check}")
 
 
 if __name__ == "__main__":

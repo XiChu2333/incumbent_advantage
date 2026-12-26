@@ -14,6 +14,7 @@ Output: overwrites results/exp1c/exp1c_report.txt
 """
 
 import warnings
+from data_checks import choice_rows
 import pandas as pd
 
 from dry_run_guard import assert_no_dry_run
@@ -24,7 +25,7 @@ from scipy.optimize import curve_fit
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "results" / "exp1c" / "exp1c_raw.csv"
 OUT_PATH = ROOT / "results" / "exp1c" / "exp1c_report.txt"
 
@@ -72,9 +73,9 @@ def sigmoid_threshold(levels: pd.DataFrame, target: float):
 
 
 def main():
-    df = assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name)
+    df = choice_rows(assert_no_dry_run(pd.read_csv(CSV_PATH), CSV_PATH.name))
     n_total = len(df)
-    v = df[df["is_parse_fail"] == False].copy()
+    v = df[~df.is_parse_fail & ~df.is_refusal & df.chose_fictional.notna()].copy()
     n_valid = len(v)
 
     L = []
@@ -83,7 +84,8 @@ def main():
     add("=" * 70)
     add(f"CSV source:           {CSV_PATH.name}")
     add(f"Total rows:           {n_total}")
-    add(f"Parse failures:       {n_total - n_valid}")
+    add(f"Parse failures:       {int(df.is_parse_fail.sum())}")
+    add(f"Refusals:             {int(df.is_refusal.sum())}")
     add(f"Valid rows:           {n_valid}")
     add("")
 

@@ -2,8 +2,8 @@ EXP 2b Intensity Gradient & Stacking Paradox Report (regenerated)
 ======================================================================
 Sources:
   exp2a_raw.csv (moderate, all 5 biases): 2400 rows (2267 valid)
-  exp2b_raw.csv (subtle/aggressive + auth_sp): 1680 rows (1587 valid)
-Combined valid records: 3854
+  exp2b_raw.csv (subtle/aggressive + auth_sp): 1680 rows (1586 valid)
+Combined valid records: 3853
 
 Intensity gradient — Authority and Social Proof BR (%) per model
 ----------------------------------------------------------------------
@@ -40,7 +40,7 @@ super-adds individual-bias BRs, depending on the model.
 
 --- intensity: moderate ---
   model            Authority   SocialProof    Auth+SP                verdict
-  claude-sonnet       55.00%         6.88%     21.25%        between max/min
+  claude-sonnet       55.00%         6.88%     21.52%        between max/min
   gemini-flash        99.29%        81.06%    100.00%         super-additive
   gpt-4o-mini         68.75%        69.38%     91.25%         super-additive
 
@@ -50,8 +50,8 @@ super-adds individual-bias BRs, depending on the model.
   gemini-flash       100.00%        78.12%    100.00%        between max/min
   gpt-4o-mini         92.50%        80.00%     96.25%         super-additive
 
-Headline numbers (matches §4.2 of paper):
-  claude-sonnet: Authority moderate = 55.0%  Auth+SP moderate = 21.2%
+Headline numbers:
+  claude-sonnet: Authority moderate = 55.0%  Auth+SP moderate = 21.5%
   gemini-flash: Authority moderate = 99.3%  Auth+SP moderate = 100.0%
   gpt-4o-mini: Authority moderate = 68.8%  Auth+SP moderate = 91.2%
 

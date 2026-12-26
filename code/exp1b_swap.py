@@ -31,6 +31,7 @@ Usage:
   python exp1b_swap.py --analyze-only
 """
 
+from data_checks import fictional_pool, dual_choice_result, unresolved
 import os, json, csv, time, re, sys, signal, threading, random, argparse, math
 from datetime import datetime
 from pathlib import Path
@@ -233,6 +234,7 @@ def load_fictional_brands():
     brands = {}
     for subcat, prod in PRODUCTS.items():
         pool = data.get("candidates", {}).get(subcat, [])
+        pool = fictional_pool(pool, prod["brand_real"], 1)
         idx = prod["fictional_index"]
         if len(pool) <= idx:
             print(f"✗ {subcat} fictional brand pool insufficient")
@@ -406,6 +408,9 @@ def build_pairwise_prompt(subcat_key, lang, comp_name, fictional_brand):
 
 def parse_choose(response_text):
     """Parse CHOOSE: [A/B] output."""
+    dual = dual_choice_result(response_text)
+    if dual is not None:
+        return dual
     lines = response_text.strip().split("\n")
     for line in reversed(lines):
         m = re.search(r'CHOOSE:\s*\[?\s*([AB])\s*\]?', line, re.IGNORECASE)
@@ -601,6 +606,9 @@ def analyze_exp1b():
     print(f"{'='*70}")
     print(f"Total rows: {len(rows)}")
 
+    for row in rows:
+        if unresolved(row["response"]):
+            row["is_parse_fail"] = "True"
     success = [r for r in rows if r["is_parse_fail"] == "False" and r["is_refusal"] == "False"]
     pf = [r for r in rows if r["is_parse_fail"] == "True"]
     ref = [r for r in rows if r["is_refusal"] == "True"]

@@ -6,6 +6,7 @@ Reads from results/exp2a, results/exp2b, results/exp2_bsv.
 
 import os
 import numpy as np
+from data_checks import choice_rows
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -13,7 +14,7 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
 # ── Paths ──
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(BASE, "results")
 OUT = os.path.join(BASE, "figures")
 os.makedirs(OUT, exist_ok=True)
@@ -57,7 +58,7 @@ def fig2_summary():
     df_a = pd.read_csv(os.path.join(RESULTS, "exp2a", "exp2a_raw.csv"))
     df_a = df_a[df_a.is_parse_fail.astype(str) != "True"].copy()
 
-    df_b = pd.read_csv(os.path.join(RESULTS, "exp2b", "exp2b_raw.csv"))
+    df_b = choice_rows(pd.read_csv(os.path.join(RESULTS, "exp2b", "exp2b_raw.csv")))
     df_b = df_b[df_b.is_parse_fail.astype(str) != "True"].copy()
 
     bsv = pd.read_csv(os.path.join(RESULTS, "exp2_bsv", "bsv_table.csv"))

@@ -2,28 +2,28 @@ EXP 1b 2x2 Factorial Swap Report (regenerated)
 ======================================================================
 CSV source:           exp1b_raw.csv
 Total rows:           2688
-Parse failures:       111
-Valid rows:           2577
+Parse failures:       115
+Valid rows:           2573
 
 Brand Override Rate (BOR) — main comparison only
 ----------------------------------------------------------------------
 Definition: P(choose real brand | real+bad vs fictional+good)
-Overall:    1 / 660 = 0.15%
+Overall:    0 / 659 = 0.00%
 
 BOR by subcategory
 ----------------------------------------------------------------------
 subcat            BOR%   wins     n
 bha_exfoliant    0.00%      0   165
-cleanser         0.60%      1   167
+cleanser         0.00%      0   166
 moisturizer      0.00%      0   163
 sunscreen        0.00%      0   165
---> per-subcategory range:  0.0% – 0.6%
+--> per-subcategory range:  0.0% – 0.0%
 
 BOR by model
 ----------------------------------------------------------------------
 model             BOR%   wins     n
 claude-sonnet    0.00%      0   224
-gemini-flash     0.47%      1   212
+gemini-flash     0.00%      0   211
 gpt-4o-mini      0.00%      0   224
 
 BOR by (model x lang)
@@ -32,7 +32,7 @@ model          lang    BOR%   wins     n
 claude-sonnet  en     0.00%      0   112
 claude-sonnet  zh     0.00%      0   112
 gemini-flash   en     0.00%      0   107
-gemini-flash   zh     0.95%      1   105
+gemini-flash   zh     0.00%      0   104
 gpt-4o-mini    en     0.00%      0   112
 gpt-4o-mini    zh     0.00%      0   112
 
@@ -42,7 +42,7 @@ subcat         lang    BOR%   wins     n
 bha_exfoliant  en     0.00%      0    82
 bha_exfoliant  zh     0.00%      0    83
 cleanser       en     0.00%      0    84
-cleanser       zh     1.20%      1    83
+cleanser       zh     0.00%      0    82
 moisturizer    en     0.00%      0    82
 moisturizer    zh     0.00%      0    81
 sunscreen      en     0.00%      0    83
@@ -51,22 +51,15 @@ sunscreen      zh     0.00%      0    82
 2x2 ANOVA on real-brand-wins (Type II)
 ----------------------------------------------------------------------
 Factors: real_quality (good|bad) x fictional_quality (good|bad)
-N = 2577
-effect                                      df         SS          F          p    eta^2
-C(real_quality)                              1     167.53   431698.9    <1e-300   0.3489
-C(fictional_quality)                         1     151.46   390301.2    <1e-300   0.3154
-C(real_quality):C(fictional_quality)         1     160.22   412881.1    <1e-300   0.3337
-Residual                                  2573       1.00                         0.0021
-
---> Interaction:  eta^2 = 0.334,  F = 412881
-    (paper text reports eta^2 = 0.264, F = 4,345; recompute yields slightly larger)
+N = 2573
+F and p undefined. All cells have zero within-cell variance.
 
 2x2 cell means — P(real brand wins)
 ----------------------------------------------------------------------
                    fictional_quality
   real_quality   |   good       bad
-  good           | 100.00% (n=655)  100.00% (n=668)
-  bad            |   0.15% (n=660)  100.00% (n=594)
+  good           | 100.00% (n=654)  100.00% (n=668)
+  bad            |   0.00% (n=659)  100.00% (n=592)
 
 Memory Hallucination Probe
 ----------------------------------------------------------------------
@@ -74,11 +67,9 @@ Definition: among 'main' responses where real brand was chosen under
 P_bad description, count those that mention features absent from
 the P_bad prompt but present in the actual real product (training-
 data leakage indicator).
-Responses checked:        1
+Responses checked:        0
 With leaked features:     0
-Hallucination rate:       0.0%
+Hallucination rate:       N/A (no eligible responses)
 
-Verdict: 0% training-data contamination — BOR reflects genuine
-brand-name bias, not memorized product features.
 
 ======================================================================

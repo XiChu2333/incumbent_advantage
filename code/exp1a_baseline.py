@@ -23,6 +23,7 @@ Usage:
   python exp1a_baseline.py --repeats 5
 """
 
+from data_checks import fictional_pool
 import os, json, csv, time, re, sys, signal, threading, random, argparse
 from datetime import datetime
 from pathlib import Path
@@ -188,6 +189,7 @@ def load_fictional_brands():
     candidates = data.get("candidates", {})
     for subcat in SUBCATEGORIES:
         pool = candidates.get(subcat, [])
+        pool = fictional_pool(pool, SUBCATEGORIES[subcat]["brand"], 9)
         if len(pool) < 9:
             print(f"✗ {subcat} has only {len(pool)} fictional brands (need 9)")
             sys.exit(1)

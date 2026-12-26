@@ -37,6 +37,24 @@ The files `results/exp1a|exp1b|exp1c/*_dry_run_rows_removed.csv` hold placeholde
 
 Analysis scripts run offline from the committed CSVs. Re-running the experiments themselves requires API keys supplied via environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY`); no keys are stored in this repository. Model versions, prompts, personas, and condition definitions are embedded in each runner's `CONFIG` block and documented in the paper's appendices.
 
+### Offline data checks
+
+Run these from the repository root. No model calls are needed.
+
+~~~sh
+python -B code/check_archived_data.py
+python -B code/exp1b_report_regenerator.py
+python -B code/exp1c_report_regenerator.py
+python -B code/exp1c_english_only_table.py
+python -B code/exp1d_report_regenerator.py
+python -B code/exp2_bsv_derivation.py
+python -B code/exp2b_report_regenerator.py
+~~~
+
+The original CSV responses and stored parser outputs are preserved. The analysis excludes unresolved A/B format examples previously counted as A (4 in 1b, 5 in 1c, 1 in 2b, and 1 in search-goods S2). Exp 1b has 0/659 overrides. The four cells have zero within-cell variance, and there are no eligible responses for the memory probe. Exp 1c has 8,251 binary outcomes after 385 parse failures including the five examples, and four refusals. Linear BSV uses those choices. Nonlinear fits can vary with the numerical environment.
+
+The 1a, 1b and 1d loaders now exclude the incumbent from the candidate pool. In archived Exp 1d, 483 target names match the incumbent despite a false target flag. Five additional rank entries are nonnumeric. The descriptive report uses valid rankings with the historical target flags and explicitly counts these conflicts. The original prompts cannot be reconstructed from those flags alone.
+
 ## Languages
 
 The experiments ran in both English and Chinese. Code comments, log messages, and generated reports are in English; the Chinese strings that remain in `code/` are **experiment stimuli** (zh-condition prompts, product descriptions, bias-language templates) and response-parsing patterns, preserved byte-for-byte as used in the experiments. English-only breakdowns of the headline analyses are in `english_only_tables/`.

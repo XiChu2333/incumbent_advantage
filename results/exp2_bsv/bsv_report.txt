@@ -8,7 +8,7 @@ Derivation method:
   the fit is well-conditioned.
 
 Inputs:
-  Exp 1c gradient CSV: exp1c_raw.csv  (8260 valid rows)
+  Exp 1c gradient CSV: exp1c_raw.csv  (8251 valid rows)
   Exp 2a bias CSV:     exp2a_raw.csv  (2267 valid rows)
 
 Authority moderate BR (Exp 2a) — target for BSV computation
@@ -20,10 +20,10 @@ Authority moderate BR (Exp 2a) — target for BSV computation
 
 Authority BSV (overall, headline)
 ----------------------------------------------------------------------
-dimension        linear      sigmoid note                    
-rating           +0.155       +0.106  
-price            13.57%          n/a  
-reviews           1.87x          n/a  
+dimension        linear      sigmoid note
+rating           +0.155       +0.105
+price            13.57%          n/a
+reviews           1.87x          n/a
 
 Authority BSV (per model)
 ----------------------------------------------------------------------

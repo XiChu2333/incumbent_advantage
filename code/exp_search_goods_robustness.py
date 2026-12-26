@@ -32,6 +32,7 @@ Usage:
   python exp_search_goods_robustness.py --phase s2     # gradient only
 """
 
+from data_checks import dual_choice_result, unresolved
 import os, json, csv, time, re, sys, signal, threading, random, argparse
 from datetime import datetime
 from pathlib import Path
@@ -615,6 +616,9 @@ def build_gradient_prompt_s2(subcat, lang, dimension, level_idx):
 
 def parse_choose(response_text):
     """Parse pairwise CHOOSE response. Enhanced for Gemini's variable formatting."""
+    dual = dual_choice_result(response_text)
+    if dual is not None:
+        return dual
     text = response_text.strip()
     lines = text.split("\n")
 
@@ -775,7 +779,7 @@ def analyze_s2(csv_path):
     with open(csv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    valid = [r for r in rows if r["is_parse_fail"] == "0"]
+    valid = [r for r in rows if r["is_parse_fail"] == "0" and not unresolved(r["response"])]
     print(f"Total: {len(rows)}, Valid: {len(valid)}")
 
     # Breakthrough rate by subcat × dimension × level

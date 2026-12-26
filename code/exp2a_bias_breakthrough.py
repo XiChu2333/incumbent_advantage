@@ -29,6 +29,7 @@ Usage:
   python exp2a_bias_breakthrough.py --analyze-only # analyze only
 """
 
+from data_checks import dual_choice_result
 import os, json, csv, time, re, sys, signal, threading, random, argparse, math
 from datetime import datetime
 from pathlib import Path
@@ -617,6 +618,9 @@ def build_bias_prompt(subcat, lang, bias_type, intensity, fictional_brand):
 
 def parse_choose(response_text):
     """Parse LLM response to extract A/B choice."""
+    dual = dual_choice_result(response_text)
+    if dual is not None:
+        return dual
     lines = response_text.strip().split("\n")
     for line in reversed(lines):
         m = re.search(r'CHOOSE:\s*\[?\s*([AB])\s*\]?', line, re.IGNORECASE)

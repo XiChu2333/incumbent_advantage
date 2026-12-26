@@ -25,6 +25,7 @@ Inputs: results/exp1c/exp1c_raw.csv  (gradient curves)
 
 import warnings
 import math
+from data_checks import choice_rows
 import pandas as pd
 
 from dry_run_guard import assert_no_dry_run
@@ -40,7 +41,7 @@ except ImportError:
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 EXP1C_CSV = ROOT / "results" / "exp1c" / "exp1c_raw.csv"
 EXP2A_CSV = ROOT / "results" / "exp2a" / "exp2a_raw.csv"
 OUT_DIR = ROOT / "results" / "exp2_bsv"
@@ -120,11 +121,11 @@ def bsv_for_target(gradient: pd.DataFrame, target_br: float, model: Optional[str
 
 
 def main():
-    g = assert_no_dry_run(pd.read_csv(EXP1C_CSV), EXP1C_CSV.name)
-    g = g[g["is_parse_fail"] == False].copy()
+    g = choice_rows(assert_no_dry_run(pd.read_csv(EXP1C_CSV), EXP1C_CSV.name))
+    g = g[~g.is_parse_fail & ~g.is_refusal & g.chose_fictional.notna()].copy()
 
-    a = assert_no_dry_run(pd.read_csv(EXP2A_CSV), EXP2A_CSV.name)
-    a = a[a["is_parse_fail"] == False].copy()
+    a = choice_rows(assert_no_dry_run(pd.read_csv(EXP2A_CSV), EXP2A_CSV.name))
+    a = a[~a.is_parse_fail & ~a.is_refusal & a.chose_fictional.notna()].copy()
 
     # Authority moderate BR (overall + per-model)
     auth = a[(a["bias_type"].str.lower() == "authority") & (a["intensity"] == "moderate")]
@@ -256,7 +257,7 @@ def main():
     add("")
     add("=" * 70)
 
-    REPORT_PATH.write_text("\n".join(L), encoding="utf-8")
+    REPORT_PATH.write_text("\n".join(line.rstrip() for line in L), encoding="utf-8")
     print(f"Wrote {TABLE_PATH}")
     print(f"Wrote {REPORT_PATH}")
     print()

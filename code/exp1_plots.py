@@ -6,6 +6,7 @@ Inspired by Pfrommer et al. (EMNLP 2024) Figure 2b/2d heatmap style.
 
 import os, sys
 import numpy as np
+from data_checks import choice_rows
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +18,7 @@ import matplotlib.patches as mpatches
 from dry_run_guard import assert_no_dry_run
 
 # ── Paths ──
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(BASE, "results")
 OUT = os.path.join(BASE, "figures")
 os.makedirs(OUT, exist_ok=True)
@@ -130,14 +131,14 @@ def fig1_baseline():
 def bor_by_subcat():
     """Brand Override Rate in percent (real brand chosen in the MAIN comparison of Exp 1b):
     one value per subcategory in SUBCAT_ORDER, and the overall value."""
-    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1b", "exp1b_raw.csv")), "exp1b_raw.csv")
+    df = choice_rows(assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1b", "exp1b_raw.csv")), "exp1b_raw.csv"))
     df = df[(df.is_parse_fail.astype(str) != "True") & (df.comparison == "main")]
     per = [float(df[df.subcat == s].chose_real.astype(float).mean() * 100) for s in SUBCAT_ORDER]
     return per, float(df.chose_real.astype(float).mean() * 100)
 
 
 def fig2_bor():
-    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1b", "exp1b_raw.csv")), "exp1b_raw.csv")
+    df = choice_rows(assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1b", "exp1b_raw.csv")), "exp1b_raw.csv"))
     df = df[df.is_parse_fail.astype(str) != "True"].copy()
 
     comparisons = ["main", "aux1", "aux2", "aux3"]
@@ -196,7 +197,7 @@ def fig2_bor():
 # Model×Lang rows vs Level columns, one panel per dimension
 # ═══════════════════════════════════════
 def fig3_gradient_heatmap():
-    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv")
+    df = choice_rows(assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv"))
     df = df[df.is_parse_fail.astype(str) != "True"].copy()
 
     row_keys = [(m, l) for m in MODEL_ORDER for l in ["en", "zh"]]
@@ -266,7 +267,7 @@ def fig3_gradient_heatmap():
 # FIGURE 4: Exp 1c — Step-function line plot (aggregate)
 # ═══════════════════════════════════════
 def fig4_stepfunction():
-    df = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv")
+    df = choice_rows(assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv"))
     df = df[df.is_parse_fail.astype(str) != "True"].copy()
 
     fig, axes = plt.subplots(1, 4, figsize=(12, 3.2), sharey=True, constrained_layout=True)
@@ -500,7 +501,7 @@ def fig7_summary():
 
     # Panel 1c: Step function (aggregate)
     ax3 = fig.add_subplot(gs[0, 2])
-    df_c = assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv")
+    df_c = choice_rows(assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv"))
     df_c = df_c[df_c.is_parse_fail.astype(str) != "True"]
 
     for dim in DIM_ORDER:

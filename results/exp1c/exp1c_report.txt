@@ -2,8 +2,9 @@ EXP 1c Step-Function Gradient Report (regenerated)
 ======================================================================
 CSV source:           exp1c_raw.csv
 Total rows:           8640
-Parse failures:       380
-Valid rows:           8260
+Parse failures:       385
+Refusals:             4
+Valid rows:           8251
 
 Overall BR vs gradient level (per dimension)
 ----------------------------------------------------------------------
@@ -20,7 +21,7 @@ L1 BR range across dimensions: 66.1% – 84.1%
 ----------------------------------------------------------------------
 dim               linear      sigmoid   L1 value
 rating             0.076        0.094      0.100
-price              7.311          n/a     10.000
+price              7.310          n/a     10.000
 reviews            1.592          n/a      2.000
 ingredient         0.619        0.858      1.000
 
@@ -57,9 +58,9 @@ reviews          1.554      1.761      1.504
 Sigmoid fit parameters (overall)
 ----------------------------------------------------------------------
 dim                a        b          k         x0
-rating        -0.000    0.784     176.45      0.091
-price          0.344    0.637 1107571.55 -445530.501
-reviews        0.728    0.939  -45756.64 -22143.218
+rating        -0.000    0.784     191.51      0.091
+price          0.344    0.637 -1113918.15 443066.942
+reviews        0.728    0.939  -45765.10 -22145.669
 ingredient     0.002    0.865      16.26      0.839
 
 ======================================================================

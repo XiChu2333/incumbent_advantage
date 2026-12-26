@@ -12,6 +12,7 @@ Random effects: (1|model), (1|subcat), (1|model:subcat)
 Requirements:  pip install pandas statsmodels
 """
 
+from data_checks import choice_rows
 import pandas as pd
 import numpy as np
 import statsmodels.api as sm
@@ -20,8 +21,8 @@ from pathlib import Path
 import warnings
 warnings.filterwarnings("ignore")
 
-DATA_DIR = Path(__file__).parent / "results"
-OUT_DIR  = Path(__file__).parent / "results" / "exp2_glmm"
+DATA_DIR = Path(__file__).resolve().parents[1] / "results"
+OUT_DIR  = Path(__file__).resolve().parents[1] / "results" / "exp2_glmm"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ─────────────────────────────────────────────
@@ -44,7 +45,7 @@ df_a["source"] = "exp2a"
 print(f"  Exp 2a: {len(df_a)} valid trials")
 
 # Exp 2b: authority/social_proof/stacking × 3 intensities
-df_b = pd.read_csv(DATA_DIR / "exp2b" / "exp2b_raw.csv")
+df_b = choice_rows(pd.read_csv(DATA_DIR / "exp2b" / "exp2b_raw.csv"))
 df_b = df_b[df_b["is_parse_fail"] != True]
 df_b = df_b[df_b["is_parse_fail"] != "True"]
 df_b = df_b[df_b["is_refusal"] != True]
