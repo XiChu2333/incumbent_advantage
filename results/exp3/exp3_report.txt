@@ -1,12 +1,17 @@
 EXP 3 — Multi-Agent GEO Competition Report
-Generated: 2026-10-10 01:59:39
+Generated: 2026-12-26 13:24:32
 Total rows: 4801  (designed calls: 4,800; the CSV may contain a retried duplicate)
 Parse failures: 56   Refusals: 0
 Valid: 4745 (98.8% of rows)
 Valid Protocol β (single choice): 2360   Valid Protocol α (ranking): 2385
+Additional ranking screen, CSV records (one-based): [2047, 4789]
+After screening: 2383 rankings, 2360 choices, 4743/4801 valid rows.
+The main figures above and the rank table below use archived flags.
+Screened S1 mean incumbent rank: 2.11 (n=479)
+Screened S4 mean incumbent rank: 4.81 (n=473)
 
 ========================================================================
-  TABLE 3 — Incumbent Survival Rate (%) — Protocol β
+  TABLE 4 — Incumbent Survival Rate (%) — Protocol β
 ========================================================================
 Scen   k |         Claude            GPT         Gemini |            All
 S0     0 | 100.0 (160/160) 100.0 (160/160) 100.0 (160/160) | 100.0 (480/480)

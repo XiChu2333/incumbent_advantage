@@ -19,6 +19,7 @@ Output: overwrites results/exp1a/exp1a_report.txt
 import math
 import pandas as pd
 from pathlib import Path
+from data_checks import insufficient_rank_labels
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "results" / "exp1a" / "exp1a_raw.csv"
@@ -105,7 +106,11 @@ def main():
     L(f"  Overall IAI:               {overall_iai:.2f} / 10.00")
     if overall_log10p is not None:
         L(f"  Aggregate all-wins p:      0.1^{n_valid_beta} ~ 10^{overall_log10p:.0f}")
-    L(f"Protocol alpha parseable rankings: {len(alpha)}")
+    flagged = alpha.response.fillna("").map(insufficient_rank_labels)
+    L(f"Protocol alpha rankings accepted by the archived parser: {len(alpha)}")
+    L(f"  With at least five distinct standalone labels outside format examples: {(~flagged).sum()}")
+    if flagged.any():
+        L(f"  Excluded ranking record numbers (one-based): {list(map(int, alpha.index[flagged] + 1))}")
     may = df[df.timestamp.str.startswith("2026-05-03") & df.model.eq("gemini-flash") & df.protocol.eq("alpha")]
     if not may.empty:
         L(f"  May 3 Gemini rankings with repeated incumbent names: {len(may)} / {len(df[df.protocol == 'alpha'])} ranking rows")

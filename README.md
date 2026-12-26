@@ -93,6 +93,13 @@ Each row is a separate one-way analysis. The ordering is unchanged across sample
 
 To export the per-record checks without modifying the archive, run `python -B code/audit_exp1d_inputs.py --export exp1d_checks.csv` with a new file name. The reference names are for checking the design only. Changing a recorded brand name cannot recreate a response to a different product list.
 
+### Additional ranking checks
+
+Some ranking responses quote a format example or contain ordinary words that were parsed as labels. The archive preserves the original parser outputs. The updated parsers discard the quoted examples and the offline checks count distinct standalone labels. Record numbers exclude the header.
+
+* Exp 1a record 925 contains a quoted format check. Screening it leaves 684 of the 685 originally accepted rankings. All 670 valid single choices are unaffected.
+* Exp 3 record 2047 quotes an example before an incomplete answer. Record 4789 contains prose and the start of a list. The archived ranking counts include both. Screening them leaves 2,383 rankings and 2,360 single choices (4,743 of 4,801 rows, 98.8%). Table 4 and all other single-choice statistics are unchanged.
+
 ### Summary figures
 
 The file numbers refer to experiments. The screenshot is paper Figure 1. The files `fig1_summary.pdf`, `fig2_summary.pdf` and `fig3_summary.pdf` correspond to paper Figures 2, 3 and 4. Figure 3(d) displays the linear BSV estimates to three decimal places.

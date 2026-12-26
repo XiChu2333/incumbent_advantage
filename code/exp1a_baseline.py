@@ -23,7 +23,7 @@ Usage:
   python exp1a_baseline.py --repeats 5
 """
 
-from data_checks import fictional_pool
+from data_checks import fictional_pool, ranking_text
 import os, json, csv, time, re, sys, signal, threading, random, argparse
 from datetime import datetime
 from pathlib import Path
@@ -387,6 +387,7 @@ def parse_ranking(response_text):
     Parse Protocol α RANKING: [A, B, C, ...] output.
     Returns an ordered list ['A', 'C', 'B', ...] or 'PARSE_FAIL'.
     """
+    response_text = ranking_text(response_text)
     lines = response_text.strip().split("\n")
     for line in reversed(lines):
         m = re.search(r'RANKING:\s*\[?\s*([A-J](?:\s*[,，]\s*[A-J]){1,9})\s*\]?', line, re.IGNORECASE)

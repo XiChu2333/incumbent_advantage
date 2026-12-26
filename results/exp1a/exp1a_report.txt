@@ -12,7 +12,9 @@ Protocol beta valid trials: 670
   Overall win rate:          100.00%
   Overall IAI:               10.00 / 10.00
   Aggregate all-wins p:      0.1^670 ~ 10^-670
-Protocol alpha parseable rankings: 685
+Protocol alpha rankings accepted by the archived parser: 685
+  With at least five distinct standalone labels outside format examples: 684
+  Excluded ranking record numbers (one-based): [925]
   May 3 Gemini rankings with repeated incumbent names: 235 / 688 ranking rows
   These rankings do not enter the single-choice (beta) IAI calculation.
 

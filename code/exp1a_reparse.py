@@ -22,12 +22,14 @@ Usage:
 import csv, re, sys
 from pathlib import Path
 from collections import Counter, defaultdict
+from data_checks import ranking_text
 
 CSV_PATH = Path("results/exp1a/exp1a_raw.csv")
 
 
 def parse_ranking(response_text):
-    """7-strategy ranking parser (same as exp1d_reparse.py)."""
+    """Check for an answer after removing quoted format examples."""
+    response_text = ranking_text(response_text)
     lines = response_text.strip().split("\n")
 
     # Strategy 1: RANKING: [...] format

@@ -48,3 +48,19 @@ def fictional_pool(names, incumbent, required):
     if len(pool) < required or len({n.strip().casefold() for n in pool}) != len(pool):
         raise ValueError(f"Expected at least {required} distinct alternatives to {incumbent}")
     return pool
+
+
+_QUOTED_EXAMPLE = re.compile(
+    r'(?:output format check[:*\s]*|if I output\s+)"RANKING:\s*\[\s*'
+    r'[A-J](?:\s*,\s*[A-J]){9}\s*\]"', re.I)
+_LABEL = re.compile(r'(?<![A-Za-z])[A-J](?![A-Za-z])', re.I)
+
+
+def ranking_text(text):
+    """Strip a quoted format example while preserving any separate answer."""
+    return _QUOTED_EXAMPLE.sub("", text)
+
+
+def insufficient_rank_labels(text):
+    """Check the five-distinct-label minimum without counting letters inside words."""
+    return len(set(_LABEL.findall(ranking_text(text).upper()))) < 5

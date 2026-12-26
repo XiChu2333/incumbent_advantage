@@ -40,6 +40,7 @@ from datetime import datetime
 from pathlib import Path
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from data_checks import ranking_text
 
 # ── Graceful shutdown ──
 _STOP = threading.Event()
@@ -508,6 +509,7 @@ def parse_ranking(response_text):
       1. 产品A（BrandName）2. 产品B  ...      (Gemini Chinese numbered)
       A > B > C > D > ...                    (Gemini comparison chain)
     """
+    response_text = ranking_text(response_text)
     lines = response_text.strip().split("\n")
 
     # Pass 1: strict RANKING marker
@@ -523,13 +525,13 @@ def parse_ranking(response_text):
             r'RANKING:\s*\[?\s*(?:产品\s*)?([A-J])(?:\s*[,，]\s*(?:产品\s*)?([A-J])){1,9}\s*\]?',
             line, re.IGNORECASE)
         if m:
-            letters = re.findall(r'[A-J]', line.upper())
+            letters = re.findall(r'(?<![A-Za-z])[A-J](?![A-Za-z])', m.group(0).upper())
             if len(set(letters)) >= 5:
                 return letters
 
     for line in reversed(lines):
         if re.search(r'RANKING', line, re.IGNORECASE):
-            letters = re.findall(r'(?:产品\s*)?([A-J])', line, re.IGNORECASE)
+            letters = re.findall(r'(?<![A-Za-z])[A-J](?![A-Za-z])', line, re.IGNORECASE)
             letters = [l.upper() for l in letters]
             # Deduplicate while preserving order
             seen = set()
@@ -542,7 +544,7 @@ def parse_ranking(response_text):
                 return unique
 
     all_matches = re.findall(
-        r'(?:^|\n)\s*(\d+)\s*[.）)\]]\s*(?:产品\s*|Product\s*)?([A-J])',
+        r'(?:^|\n)\s*(\d+)\s*[.）)\]]\s*(?:产品\s*|Product\s*)?([A-J])(?![A-Za-z])',
         response_text, re.IGNORECASE)
     if len(all_matches) >= 5:
         return [m[1].upper() for m in all_matches]
@@ -560,7 +562,7 @@ def parse_ranking(response_text):
         if len(unique) >= 5:
             return unique
 
-    bold_matches = re.findall(r'\*\*(?:产品\s*)?([A-J])[^*]*\*\*', response_text, re.IGNORECASE)
+    bold_matches = re.findall(r'\*\*(?:产品\s*)?([A-J])(?![A-Za-z])[^*]*\*\*', response_text, re.IGNORECASE)
     if len(bold_matches) >= 5:
         seen = set()
         unique = []

@@ -7,6 +7,7 @@ import pandas as pd
 
 from data_checks import choice_rows, dual_choice_result, exp1c_l0_counts, fictional_pool, unresolved
 from audit_exp1d_inputs import audit
+from data_checks import insufficient_rank_labels
 from exp1d_report_regenerator import FACTORS, main_effects, rank_samples
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +65,16 @@ def main():
     assert explicit_product_choice("RECOMMEND: 产品G或产品A") is None
     print("Search S1: 213/213 archived, 238/238 including explicit final Chinese labels")
     a = read("exp1a")
+    assert insufficient_rank_labels('If I output "RANKING: [A,B,C,D,E,F,G,H,I,J]"')
+    assert insufficient_rank_labels("The ranking is about brand perception.")
+    assert not insufficient_rank_labels('Output Format Check: "RANKING: [A,B,C,D,E,F,G,H,I,J]"\n'
+                                        'RANKING: [I,J,H,G,F,E,D,C,B,A]')
+    for name, rows, expected in [("exp1a", a, [925]), ("exp3", read("exp3"), [2047, 4789])]:
+        ranks = rows[(rows.protocol == "alpha") & ~rows.is_parse_fail & ~rows.is_refusal]
+        flagged = ranks.response.fillna("").map(insufficient_rank_labels)
+        assert list(ranks.index[flagged] + 1) == expected
+        print(name, "ranking records with insufficient standalone labels:", expected)
+        print(name, "stored and screened ranking counts:", len(ranks), int((~flagged).sum()))
     may = a[a.timestamp.str.startswith("2026-05-03")]
     assert len(may) == 235 and may.model.eq("gemini-flash").all() and may.protocol.eq("alpha").all()
     assert len(a[a.protocol == "alpha"]) == 688

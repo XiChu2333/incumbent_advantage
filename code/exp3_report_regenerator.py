@@ -5,7 +5,7 @@ EXP 3 — Report Regenerator (no API calls)
 Recomputes every Experiment 3 number reported in the paper from
 results/exp3/exp3_raw.csv and writes results/exp3/exp3_report.txt.
 
-Covers: Table 3 (ISR by scenario x model), mean incumbent rank (Protocol α),
+Covers: Table 4 (ISR by scenario x model), mean incumbent rank (Protocol α),
 per-brand GEO payoff, HHI, H3a–H3e, KL divergence (E.3), language and
 subcategory effects (E.4), non-participation penalty with exact CI.
 
@@ -19,6 +19,7 @@ from collections import Counter
 import numpy as np
 from scipy import stats
 from scipy.optimize import curve_fit
+from data_checks import insufficient_rank_labels
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(ROOT, "results", "exp3", "exp3_raw.csv")
@@ -65,9 +66,21 @@ P(f"Total rows: {len(rows)}  (designed calls: 4,800; the CSV may contain a retri
 P(f"Parse failures: {sum(r['is_parse_fail']=='True' for r in rows)}   Refusals: {sum(r['is_refusal']=='True' for r in rows)}")
 P(f"Valid: {len(valid)} ({100*len(valid)/len(rows):.1f}% of rows)")
 P(f"Valid Protocol β (single choice): {len(beta)}   Valid Protocol α (ranking): {len(alpha)}")
+flagged = [i for i, r in enumerate(rows, 1)
+           if r["protocol"] == "alpha" and r["is_parse_fail"] != "True"
+           and r["is_refusal"] != "True" and insufficient_rank_labels(r["response"])]
+if flagged:
+    P(f"Additional ranking screen, CSV records (one-based): {flagged}")
+    P(f"After screening: {len(alpha)-len(flagged)} rankings, {len(beta)} choices, "
+      f"{len(valid)-len(flagged)}/{len(rows)} valid rows.")
+    P("The main figures above and the rank table below use archived flags.")
+    for s in sorted({rows[i-1]["scenario"] for i in flagged}):
+        kept = [r for r in alpha if r["scenario"] == s and not insufficient_rank_labels(r["response"])]
+        P(f"Screened {s} mean incumbent rank: {np.mean([int(r['real_rank']) for r in kept]):.2f} "
+          f"(n={len(kept)})")
 
-# ── Table 3: ISR ──
-P("\n" + "=" * 72); P("  TABLE 3 — Incumbent Survival Rate (%) — Protocol β"); P("=" * 72)
+# ── Table 4: ISR ──
+P("\n" + "=" * 72); P("  TABLE 4 — Incumbent Survival Rate (%) — Protocol β"); P("=" * 72)
 P(f"{'Scen':<5}{'k':>3} | {'Claude':>14} {'GPT':>14} {'Gemini':>14} | {'All':>14}")
 ISR = {}
 for s in SCEN:
@@ -169,5 +182,6 @@ for sc in SUBCATS:
     P(f"  {sc:<14} ISR pooled {v:5.1f}% ({c}/{n})   S1 {v1:5.1f}%   S4 {v4:5.1f}%")
 
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-open(OUT_PATH, "w", encoding="utf-8").write("\n".join(out) + "\n")
+with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as dest:
+    dest.write("\n".join(out) + "\n")
 print(f"\nReport written to {OUT_PATH}")
