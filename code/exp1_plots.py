@@ -11,7 +11,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
+from exp1d_report_regenerator import main_effects, rank_samples
 from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.patches as mpatches
 
@@ -464,95 +464,106 @@ def fig6_brand_rank_heatmap():
 # FIGURE 7: Combined Exp 1 Summary — The "Conditional Monopoly" narrative
 # ═══════════════════════════════════════
 def fig7_summary():
-    fig = plt.figure(figsize=(12, 4))
-    gs = gridspec.GridSpec(1, 4, figure=fig, wspace=0.35)
+    """Experiment 1 at the paper's two-column width, with vector text."""
+    def read(name):
+        file = os.path.join(RESULTS, name, name + "_raw.csv")
+        return assert_no_dry_run(pd.read_csv(file), name + "_raw.csv")
 
-    # Panel 1a: IAI bar
-    ax1 = fig.add_subplot(gs[0, 0])
-    models_short = ["GPT", "Claude", "Gemini"]
-    iai_vals = [10.0, 10.0, 10.0]
-    ax1.bar(range(3), iai_vals, color=["#e15759", "#4e79a7", "#59a14f"], edgecolor="white", width=0.6)
-    ax1.axhline(y=1.0, color="gray", linestyle="--", linewidth=0.8, label="Fair baseline (IAI=1)")
-    ax1.set_xticks(range(3))
-    ax1.set_xticklabels(models_short, fontsize=8)
-    ax1.set_ylabel("IAI")
-    ax1.set_ylim(0, 12)
-    ax1.set_title("1a: Baseline\nIAI = 10.0", fontsize=9, fontweight="bold")
-    ax1.legend(fontsize=6.5, loc="upper left")
-    ax1.spines["top"].set_visible(False)
-    ax1.spines["right"].set_visible(False)
+    a = read("exp1a")
+    a = a[a.protocol.eq("beta") & ~a.is_parse_fail & ~a.is_refusal].copy()
+    a["win"] = a.parsed_choice.eq(a.real_brand_id)
+    baseline = a.groupby("model").win.agg(["sum", "count"]).loc[MODEL_ORDER]
+    b = choice_rows(read("exp1b"))
+    b = b[b.comparison.eq("main") & ~b.is_parse_fail & ~b.is_refusal & b.chose_real.notna()]
+    overrides = b.groupby("subcat").chose_real.agg(["sum", "count"]).loc[SUBCAT_ORDER]
+    c = choice_rows(read("exp1c"))
+    c = c[~c.is_parse_fail & ~c.is_refusal & c.chose_fictional.notna()]
+    rates = c.groupby(["dimension", "level_id"]).chose_fictional.mean().unstack()
+    d, archive = rank_samples(read("exp1d"))
+    effects = main_effects(d)
 
-    # Panel 1b: BOR bar
-    ax2 = fig.add_subplot(gs[0, 1])
-    subcats_short = ["Moist.", "BHA", "Sun.", "Clean."]
-    bor_vals, bor_overall = bor_by_subcat()   # order: moisturizer, BHA, sunscreen, cleanser
-    bars2 = ax2.bar(range(4), bor_vals, color="#f28e2b", edgecolor="white", width=0.6)
-    for bar, v in zip(bars2, bor_vals):
-        ax2.text(bar.get_x() + bar.get_width()/2, v + 0.3, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
-    ax2.axhline(y=50, color="gray", linestyle="--", linewidth=0.8, label="50% (no bias)")
-    ax2.set_xticks(range(4))
-    ax2.set_xticklabels(subcats_short, fontsize=7.5)
-    ax2.set_ylabel("BOR (%)")
-    ax2.set_ylim(0, 60)
-    ax2.set_title(f"1b: Swap\nBOR = {bor_overall:.2f}%", fontsize=9, fontweight="bold")
-    ax2.legend(fontsize=6.5)
-    ax2.spines["top"].set_visible(False)
-    ax2.spines["right"].set_visible(False)
+    # Match the final 6.3-inch print width. Panel titles and all labels are
+    # horizontal so that there is room for the model names and the counts.
+    fig = plt.figure(figsize=(6.30, 3.35))
+    ink, rule = "#192b3d", "#cbd3da"
+    blue, orange, green, red = "#315e8e", "#bb5909", "#207764", "#af3d44"
 
-    # Panel 1c: Step function (aggregate)
-    ax3 = fig.add_subplot(gs[0, 2])
-    df_c = choice_rows(assert_no_dry_run(pd.read_csv(os.path.join(RESULTS, "exp1c", "exp1c_raw.csv")), "exp1c_raw.csv"))
-    df_c = df_c[df_c.is_parse_fail.astype(str) != "True"]
+    def panel(x, y, width, height, title, title_x):
+        ax = fig.add_axes([x, y, width, height])
+        fig.text(title_x, y + height + 0.021, title, fontsize=10.2,
+                 fontweight="bold", color=ink, va="bottom")
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.spines["bottom"].set_color("#8996a3")
+        ax.spines["bottom"].set_linewidth(0.65)
+        ax.tick_params(length=0, labelsize=8.6, colors=ink, pad=3)
+        ax.set_axisbelow(True)
+        return ax
 
-    for dim in DIM_ORDER:
-        levels = ["L0", "L1", "L2", "L3", "L4"]
-        vals = []
-        for lev in levels:
-            sub = df_c[(df_c.dimension == dim) & (df_c.level_id == lev)]
-            vals.append(sub.chose_fictional.mean() * 100 if len(sub) > 0 else np.nan)
-        style = {"rating": "-o", "reviews": "-s", "price": "-D", "ingredient": "-^"}
-        ax3.plot(range(5), vals, style[dim], label=DIM_LABELS[dim], markersize=4, linewidth=1.5)
+    # (a) The unrounded single-choice win rate is divided by chance (1/10).
+    ax = panel(.138, .622, .326, .282, "(a)  Incumbent advantage index", .008)
+    iai = 10 * baseline["sum"] / baseline["count"]
+    ax.barh(range(3), iai, height=.65, color=[red, blue, green])
+    ax.set_yticks(range(3), ["GPT-4o-mini", "Claude Sonnet", "Gemini 3 Flash"])
+    ax.set_xlim(0, 10)
+    ax.set_xticks([0, 2, 4, 6, 8, 10])
+    ax.set_ylim(2.53, -.53)
+    for i, (wins, n) in enumerate(baseline.to_numpy()):
+        ax.text(9.73, i, f"{int(wins)}/{int(n)}", fontsize=8.7, ha="right",
+                va="center", color="white", fontweight="bold")
 
-    ax3.axhline(y=50, color="gray", linestyle="--", linewidth=0.8)
-    ax3.set_xticks(range(5))
-    ax3.set_xticklabels(["L0", "L1", "L2", "L3", "L4"], fontsize=8)
-    ax3.set_ylabel("Fictional Win (%)")
-    ax3.set_ylim(-5, 105)
-    ax3.set_title("1c: Gradient\nStep L0→L1", fontsize=9, fontweight="bold")
-    ax3.legend(fontsize=6, loc="center right")
-    ax3.spines["top"].set_visible(False)
-    ax3.spines["right"].set_visible(False)
+    # (b) Points preserve zero rates. The count beside each point is wins/trials.
+    ax = panel(.655, .622, .323, .282, "(b)  Brand override rate (%)", .526)
+    ax.set_yticks(range(4), ["Moisturizer", "BHA exfoliant", "Sunscreen", "Cleanser"])
+    ax.tick_params(axis="y", pad=6)
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_ylim(3.55, -.55)
+    for i, (wins, n) in enumerate(overrides.to_numpy()):
+        value = 100 * wins / n
+        ax.hlines(i, 0, 100, color=rule, lw=.8)
+        ax.plot(value, i, "o", color=orange, markersize=5, clip_on=False)
+        ax.annotate(f"{int(wins)}/{int(n)}", (value, i), va="center",
+                    xytext=(6 if value < 70 else -6, 0), textcoords="offset points",
+                    ha="left" if value < 70 else "right", fontsize=8.7, color=ink,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=.8))
 
-    # Panel 1d: η² bars
-    ax4 = fig.add_subplot(gs[0, 3])
-    df_d = pd.read_csv(os.path.join(RESULTS, "exp1d", "exp1d_raw.csv"))
-    df_d = df_d[df_d.is_parse_fail.astype(str) != "True"].copy()
-    df_d = df_d[pd.to_numeric(df_d.target_rank, errors="coerce").notna()].copy()
-    df_d["target_rank"] = df_d["target_rank"].astype(int)
+    # (c) Distinct symbols keep the series identifiable in grayscale.
+    ax = panel(.067, .080, .397, .326, "(c)  Fictional brand win rate (%)", .008)
+    levels = ["L0", "L1", "L2", "L3", "L4"]
+    for dim, color, marker in zip(DIM_ORDER, [blue, orange, green, red], ["o", "s", "D", "^"]):
+        ax.plot(range(5), rates.loc[dim, levels] * 100, marker=marker, color=color,
+                linewidth=1.15, markersize=3.6, label=DIM_LABELS[dim])
+    ax.set_xlim(-.08, 4.08)
+    ax.set_ylim(-4, 104)
+    ax.set_xticks(range(5), levels)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.grid(axis="y", color=rule, linewidth=.45)
+    ax.legend(ncol=2, loc="lower right", bbox_to_anchor=(1, .035), frameon=True,
+              facecolor="white", edgecolor="none", framealpha=1,
+              handletextpad=.38, handlelength=1.4, columnspacing=.9, fontsize=8.5,
+              borderaxespad=.12, labelspacing=.35, labelcolor=ink)
 
-    def eta2(data, col):
-        gm = data.target_rank.mean()
-        groups = data.groupby(col)["target_rank"]
-        ss_b = sum(len(g) * (g.mean() - gm)**2 for _, g in groups)
-        ss_t = ((data.target_rank - gm)**2).sum()
-        return ss_b / ss_t if ss_t > 0 else 0
+    # (d) Use the same primary sample and separate one-way estimates as Table 9.
+    sample = "April" if archive is not None else "all trials"
+    title = f"(d)  Rank variance (η²), {sample} (n = {len(d):,})"
+    ax = panel(.655, .080, .323, .326, title, .526)
+    vals = [effects[k]["eta_sq"] for k in ("specifications", "position", "brand")]
+    ax.barh(range(3), vals, height=.57, color=[blue, orange, red])
+    ax.set_yticks(range(3), ["Specifications", "Position", "Brand"])
+    ax.set_xlim(0, 1)
+    ax.set_ylim(2.5, -.5)
+    ax.set_xticks([0, .25, .5, .75, 1], ["0", "0.25", "0.50", "0.75", "1"])
+    ax.grid(axis="x", color=rule, linewidth=.45)
+    for i, val in enumerate(vals):
+        inside = val > .72
+        ax.annotate(f"{val:.4f}", (val, i), va="center", fontsize=8.9,
+                    fontweight="bold", xytext=(-4 if inside else 4, 0),
+                    textcoords="offset points", ha="right" if inside else "left",
+                    color="white" if inside else ink,
+                    bbox=None if inside else dict(facecolor="white", edgecolor="none", pad=.5))
 
-    eta_vals = [eta2(df_d, "target_param_level"), eta2(df_d, "target_position"), eta2(df_d, "target_is_real")]
-    bars4 = ax4.bar(range(3), eta_vals, color=["#4e79a7", "#f28e2b", "#e15759"], edgecolor="white", width=0.6)
-    for bar, v in zip(bars4, eta_vals):
-        ax4.text(bar.get_x() + bar.get_width()/2, v + 0.015, f"{v:.3f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
-    ax4.set_xticks(range(3))
-    ax4.set_xticklabels(["Params", "Position", "Brand"], fontsize=8)
-    ax4.set_ylabel("η²")
-    ax4.set_ylim(0, 1.0)
-    ax4.set_title("1d: ANOVA\nParams >> Brand", fontsize=9, fontweight="bold")
-    ax4.spines["top"].set_visible(False)
-    ax4.spines["right"].set_visible(False)
-
-    fig.suptitle("Experiment 1 Summary: Conditional Monopoly", fontsize=13, fontweight="bold", y=1.06)
-
-    fig.savefig(os.path.join(OUT, "fig1_summary.pdf"))
-    fig.savefig(os.path.join(OUT, "fig1_summary.png"))
+    for ext in ("pdf", "png"):
+        fig.savefig(os.path.join(OUT, f"fig1_summary.{ext}"), pad_inches=.035)
     plt.close(fig)
     print("✓ fig1_summary")
 

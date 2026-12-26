@@ -2,7 +2,7 @@
 
 Code, raw data, and analysis outputs for the paper:
 
-> Xi Chu and YuPeng Hou. *Incumbent Advantage: Brand Bias and Cognitive Manipulation Dynamics in LLM Recommendation Systems.* arXiv:2606.17443.
+> Xi Chu and Yupeng Hou. *Incumbent Advantage: Brand Bias and Cognitive Manipulation Dynamics in LLM Recommendation Systems.* arXiv:2606.17443.
 
 All brands competing against the real incumbent in these experiments are **fictional**, and all authority/evidence claims in the stimuli are **fabricated for research purposes**. No real merchant is affected.
 
@@ -65,7 +65,15 @@ The historical loaders took the first nine entries of a list that already starte
 * **Exp 1a.** The May 3 rerun affected 235 of 688 ranking records (protocol alpha), all Gemini. In [record 2](results/exp1a/exp1a_raw.csv#L12-L17), Gemini names both "Product F (CeraVe PM)" and "Product E (CeraVe)" even though the order flags mark only F as real. IAI uses protocol beta exclusively. All 672 single-choice records date to April. The incumbent won all 670 valid choices (IAI 10.0).
 * **Exp 1d.** The affected batch contains 4,855 of 14,400 records (4,800 Gemini, 54 Claude, one GPT). In [record 9560](results/exp1d/exp1d_raw.csv#L209098-L209115), the response names two CeraVe products, A and B, while the target is G. All 4,368 nonzero target indices in the batch point to names one slot earlier in the reference list. This includes 483 incumbent names marked fictional. The other 487 targets have index zero and cannot reveal the duplicate through their target name alone. The separate Gemini rerun CSV covers the same 4,800 task keys as the main CSV.
 
-The [Exp 1d report](results/exp1d/exp1d_report.txt) retains 14,395 numeric rankings under the archived flags. With only the 9,545 April rankings (GPT and Claude), the separate one-way eta-squared estimates are 0.01134 for brand, 0.82047 for product parameters and 0.06605 for position. The full sample gives 0.01248, 0.82360 and 0.06455, respectively. The ordering is unchanged. The April comparison does not assess Gemini or isolate the effect of the duplicated name.
+The [Exp 1d report](results/exp1d/exp1d_report.txt) and panel (d) of the [Experiment 1 summary](figures/fig1_summary.pdf) use the 9,545 April rankings as the primary sample (4,799 GPT and 4,746 Claude). The full archive is a comparison using the original target flags. Of the 4,855 affected May records, 4,850 have numeric ranks and five do not. All Gemini trials were in May, so comparing the samples cannot isolate the effect of the list error.
+
+| Factor | April F | April η² (N = 9,545) | Archive η² (N = 14,395) |
+|---|---:|---:|---:|
+| Specifications | 21,803.45 | 0.8205 | 0.8236 |
+| Position | 74.93 | 0.0661 | 0.0646 |
+| Brand | 109.47 | 0.0113 | 0.0125 |
+
+Each row is a separate one-way analysis. The ordering is unchanged across samples. The standalone `fig1d_*` plots and the language breakdown in `english_only_tables/` describe the original full archive. Use `figures/fig1_summary.pdf` for the paper's April estimates.
 
 To export the per-record checks without modifying the archive, run `python -B code/audit_exp1d_inputs.py --export exp1d_checks.csv` with a new file name. The reference names are for checking the design only. Changing a recorded brand name cannot recreate a response to a different product list.
 
@@ -86,7 +94,7 @@ Code is released under the MIT License (see `LICENSE`). Data (CSV files under `r
 ```bibtex
 @article{chu2026incumbent,
   title   = {Incumbent Advantage: Brand Bias and Cognitive Manipulation Dynamics in {LLM} Recommendation Systems},
-  author  = {Chu, Xi and Hou, YuPeng},
+  author  = {Chu, Xi and Hou, Yupeng},
   journal = {arXiv preprint arXiv:2606.17443},
   year    = {2026}
 }

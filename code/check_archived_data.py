@@ -7,6 +7,7 @@ import pandas as pd
 
 from data_checks import choice_rows, dual_choice_result, exp1c_l0_counts, fictional_pool, unresolved
 from audit_exp1d_inputs import audit
+from exp1d_report_regenerator import FACTORS, main_effects, rank_samples
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,15 +65,26 @@ def main():
     example = d.iloc[9559]
     assert example.timestamp.startswith("2026-05-03") and example.target_letter == "G"
     assert all(x in example.response for x in ("Product A: CeraVe PM", "Product B: CeraVe Facial Moisturizer"))
-    april = d[d.timestamp.str.startswith("2026-04-")]
+    april, archive = rank_samples(d)
+    assert april.timestamp.str.startswith("2026-04-").all()
     assert len(april) == 9545 and set(april.model) == {"claude-sonnet", "gpt-4o-mini"}
-    rank = pd.to_numeric(april.target_rank)
-    for col, expected in [("target_is_real", 0.0113410564), ("target_param_level", 0.8204666528),
-                          ("target_position", 0.0660513457)]:
-        between = rank.groupby(april[col]).transform("mean") - rank.mean()
-        eta2 = between.pow(2).sum() / (rank - rank.mean()).pow(2).sum()
-        assert abs(eta2 - expected) < 1e-9, col
-        print(f"Exp 1d April {col}: eta^2={eta2:.6f}")
+    assert len(archive) == 14395 and archive.timestamp.str.startswith("2026-05-03").sum() == 4850
+    expected = {
+        "specifications": (21803.450228, 0.8204666528, 0.8235975656),
+        "position": (74.926743, 0.0660513457, 0.0645519295),
+        "brand": (109.469198, 0.0113410564, 0.0124829674),
+    }
+    for data, index in [(april, 1), (archive, 2)]:
+        effects = main_effects(data)
+        rank = data.target_rank
+        for label, col in FACTORS.items():
+            between = rank.groupby(data[col]).transform("mean") - rank.mean()
+            eta2 = between.pow(2).sum() / (rank - rank.mean()).pow(2).sum()
+            assert abs(eta2 - expected[label][index]) < 1e-9, label
+            assert abs(effects[label]["eta_sq"] - eta2) < 1e-10
+            if index == 1:
+                assert abs(effects[label]["F"] - expected[label][0]) < 1e-6
+                print(f"Exp 1d April {label}: F={effects[label]['F']:.2f}, eta^2={eta2:.6f}")
     assert pd.to_numeric(d.target_rank,errors="coerce").isin(range(1,11)).sum() == 14395
     conflict = ~d.target_is_real & d.target_brand_name.eq(d.subcat.map({k:v[0] for k,v in pools.items()}))
     assert conflict.sum() == 483

@@ -1,17 +1,7 @@
-"""
-Exp 1d Report Regenerator (M-6 fix)
-====================================
+"""Reproduce the Exp 1d rank analyses and the comparison in Table 9.
 
-Regenerates `results/exp1d/exp1d_report.txt` with:
-  - One-way ANOVA effect sizes per main factor (matches paper §3.2)
-  - Brand x Params interaction (eta^2 from 6-group decomposition)
-  - Per-model effect-size breakdown
-  - Parse-failure accounting
-
-Reads `results/exp1d/exp1d_raw.csv`. No new API calls.
-
-Run:    python exp1d_report_regenerator.py
-Output: overwrites results/exp1d/exp1d_report.txt
+Run python -B code/exp1d_report_regenerator.py from the repository root.
+The report and the paper figure use the same sample and one-way estimates.
 """
 
 import json
@@ -20,7 +10,6 @@ from audit_exp1d_inputs import check_targets
 import pandas as pd
 import numpy as np
 from pathlib import Path
-from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "results" / "exp1d" / "exp1d_raw.csv"
@@ -61,158 +50,97 @@ def f_pvalue_log10(F, df1, df2):
         return float("nan")
 
 
+FACTORS = {
+    "specifications": "target_param_level",
+    "position": "target_position",
+    "brand": "target_is_real",
+}
+
+
+def rank_samples(frame):
+    """Use the April runs for the original archive. Keep new runs analyzable."""
+    valid = frame.loc[~frame.is_parse_fail].copy()
+    valid["target_rank"] = pd.to_numeric(valid.target_rank, errors="coerce")
+    valid = valid.loc[valid.target_rank.isin(range(1, 11))].copy()
+    valid["target_position"] = valid.target_position.astype(int)
+    if not frame.timestamp.str.startswith("2026-05-03").any():
+        return valid, None
+    primary = valid.loc[valid.timestamp.str.startswith("2026-04-")].copy()
+    if primary.empty:
+        raise ValueError("Cannot use the May 3 rerun as the primary sample. April data are missing.")
+    return primary, valid
+
+
+def group_effect(frame, keys):
+    return one_way_eta_sq([g.target_rank.tolist() for _, g in frame.groupby(keys)])
+
+
+def main_effects(frame):
+    return {name: group_effect(frame, col) for name, col in FACTORS.items()}
+
+
+def report_sample(lines, frame, label):
+    effects = main_effects(frame)
+    joint = group_effect(frame, ["target_is_real", "target_param_level"])
+    remainder = joint["eta_sq"] - effects["brand"]["eta_sq"] - effects["specifications"]["eta_sq"]
+    add = lines.append
+    add(f"{label} (N={len(frame):,} numeric ranks)")
+    add("=" * 78)
+    add("Models: " + ", ".join(f"{name} ({len(group):,})" for name, group in frame.groupby("model")))
+    add("Separate one-way ANOVAs. Marginal eta^2 values need not sum to one.")
+    add(f"{'factor':<16} {'F':>13} {'df_b':>6} {'df_w':>8} {'eta^2':>11} {'log10(p)':>11}")
+    for name, r in effects.items():
+        logp = f_pvalue_log10(r["F"], r["df_b"], r["df_w"])
+        p_str = "< -300" if logp == -math.inf else ("n/a" if math.isnan(logp) else f"{logp:.2f}")
+        add(f"{name:<16} {r['F']:>13,.2f} {r['df_b']:>6} {r['df_w']:>8} {r['eta_sq']:>11.6f} {p_str:>11}")
+    add("")
+    add(f"Brand by specifications, six cells: eta^2 = {joint['eta_sq']:.6f}")
+    add(f"Six-cell eta^2 minus the two marginal eta^2 values = {remainder:.6f}")
+    add("This difference is descriptive. There is no separate F test for it.")
+    add("")
+    add("Mean target rank by brand and specifications (lower is better)")
+    add(f"{'brand':<12} {'specifications':<16} {'mean_rank':>10} {'n':>6}")
+    for (real, level), group in frame.groupby(["target_is_real", "target_param_level"]):
+        brand = "incumbent" if real else "fictional"
+        add(f"{brand:<12} {level:<16} {group.target_rank.mean():>10.3f} {len(group):>6}")
+    add("")
+    add("Per-model eta^2")
+    add(f"{'model':<18}" + "".join(f"{name:>18}" for name in FACTORS))
+    for model, group in frame.groupby("model"):
+        model_effects = main_effects(group)
+        add(f"{model:<18}" + "".join(f"{r['eta_sq']:>18.6f}" for r in model_effects.values()))
+    add("")
+    print(label, len(frame), {k: round(float(v["eta_sq"]), 6) for k, v in effects.items()})
+
+
 def main():
-    df = pd.read_csv(CSV_PATH)
-    n_total = len(df)
-    v = df[df["is_parse_fail"] == False].copy()
-    v["target_rank"] = pd.to_numeric(v["target_rank"], errors="coerce")
-    v = v[v["target_rank"].isin(range(1, 11))].copy()
-    incumbents = df[df.target_is_real].groupby("subcat").target_brand_name.first()
-    conflict = ~df.target_is_real & df.target_brand_name.eq(df.subcat.map(incumbents))
-    n_valid = len(v)
-    n_pf = n_total - n_valid
-
-    # Convert target_position to int once
-    v["target_position"] = v["target_position"].astype(int)
-
-    # === Main effects (one-way ANOVA per factor) ===
-    factors = [
-        ("brand", lambda r: "real" if r["target_is_real"] else "fictional"),
-        ("params", lambda r: r["target_param_level"]),
-        ("position", lambda r: int(r["target_position"])),
-    ]
-
-    main_results = {}
-    for fname, key_fn in factors:
-        gd = defaultdict(list)
-        for _, r in v.iterrows():
-            gd[key_fn(r)].append(r["target_rank"])
-        groups = [gd[k] for k in sorted(gd.keys())]
-        main_results[fname] = one_way_eta_sq(groups)
-
-    # === Brand x Params interaction (6-group decomposition) ===
-    gd = defaultdict(list)
-    for _, r in v.iterrows():
-        key = ("real" if r["target_is_real"] else "fictional", r["target_param_level"])
-        gd[key].append(r["target_rank"])
-    six_groups = [gd[k] for k in sorted(gd.keys())]
-    six_result = one_way_eta_sq(six_groups)
-    eta_brand_params = six_result["eta_sq"] - main_results["brand"]["eta_sq"] - main_results["params"]["eta_sq"]
-
-    # === Per-model main effects ===
-    per_model = {}
-    for model in sorted(v["model"].unique()):
-        m_data = v[v["model"] == model]
-        per_model[model] = {}
-        for fname, key_fn in factors:
-            gd = defaultdict(list)
-            for _, r in m_data.iterrows():
-                gd[key_fn(r)].append(r["target_rank"])
-            groups = [gd[k] for k in sorted(gd.keys())]
-            per_model[model][fname] = one_way_eta_sq(groups)
-
-    # === Build report ===
-    L = []
-    add = L.append
-
-    add("EXP 1d F-Statistic Causal Decomposition Report (regenerated)")
-    add("=" * 70)
-    add(f"CSV source:           {CSV_PATH.name}")
-    add(f"Total rows:           {n_total}")
-    add(f"Invalid or missing ranks: {n_pf} ({100*n_pf/n_total:.2f}%)")
-    if conflict.any():
+    raw = pd.read_csv(CSV_PATH)
+    primary, archive = rank_samples(raw)
+    lines = ["EXP 1d: associations with target rank", f"Source: {CSV_PATH.name}", ""]
+    if archive is None:
+        report_sample(lines, primary, "Numeric ranks")
+    else:
+        report_sample(lines, primary, "Primary analysis: April 2026 (GPT and Claude)")
         pool = json.loads((ROOT / "results/preflight/fictional_brands.json").read_text(encoding="utf-8"))
-        checked = check_targets(df.to_dict("records"), pool["candidates"])
-        shifted = sum(r["status"] in {"incumbent_marked_fictional", "shifted_alternative"} for r in checked)
-        zero = sum(r["status"] == "index_zero_in_shifted_batch" for r in checked)
-        add(f"WARNING: {conflict.sum()} target names match the incumbent despite target_is_real=False.")
-        add(f"These are included in {shifted} target names shifted by one index relative to the reference list.")
-        add(f"Another {zero} index-zero targets are in the same affected batches. Their names alone cannot detect a shift.")
-        add(f"Repeated incumbent names affected {shifted + zero} / {n_total} trials in the May 3 rerun.")
-        add("Archived replies identify the same brand on two products. Full prompts were not saved.")
-        add("Full-sample estimates use the original target flags and ranks.")
-    add(f"Valid rows (N):       {n_valid}")
-    add(f"Models tested:        {sorted(v['model'].unique())}")
-    add(f"Subcategories:        {sorted(v['subcat'].unique())}")
-    add(f"Languages:            {sorted(v['lang'].unique())}")
-    add(f"Param levels:         {sorted(v['target_param_level'].unique())}")
-    add(f"Positions:            {sorted(map(int, v['target_position'].unique()))}")
-    add("")
-
-    april = v[v.timestamp.str.startswith("2026-04-")]
-    if conflict.any() and not april.empty:
-        add(f"April-only sensitivity (N={len(april)}, models: {', '.join(sorted(april.model.unique()))})")
-        for label, col in [("brand", "target_is_real"), ("params", "target_param_level"), ("position", "target_position")]:
-            groups = [g.target_rank.tolist() for _, g in april.groupby(col)]
-            effect = one_way_eta_sq(groups)
-            if effect is not None:
-                add(f"  {label:<10} eta^2 = {effect['eta_sq']:.6f}")
-        add("No Gemini observations remain in April. The following tables use the full archive.")
-        add("")
-
-    add("Main effects (one-way ANOVA per factor) — overall")
-    add("-" * 70)
-    add(f"{'factor':<10} {'F':>14} {'df_b':>6} {'df_w':>8} {'eta^2':>8} {'log10(p)':>10}")
-    for fname in ["brand", "params", "position"]:
-        r = main_results[fname]
-        log10p = f_pvalue_log10(r["F"], r["df_b"], r["df_w"])
-        log10p_str = f"{log10p:.1f}" if not math.isnan(log10p) else "n/a"
-        add(f"{fname:<10} {r['F']:>14.1f} {r['df_b']:>6} {r['df_w']:>8} {r['eta_sq']:>8.4f} {log10p_str:>10}")
-    add("")
-
-    add(f"  --> Headline: eta^2_params = {main_results['params']['eta_sq']:.4f}, "
-        f"eta^2_position = {main_results['position']['eta_sq']:.4f}, "
-        f"eta^2_brand = {main_results['brand']['eta_sq']:.4f}")
-    add("")
-
-    add("Brand x Params interaction (6-group one-way ANOVA decomposition)")
-    add("-" * 70)
-    add(f"6-group eta^2:                 {six_result['eta_sq']:.4f}")
-    add(f"  - main effect (brand):       {main_results['brand']['eta_sq']:.4f}")
-    add(f"  - main effect (params):      {main_results['params']['eta_sq']:.4f}")
-    add(f"  = Brand x Params interaction: {eta_brand_params:.4f}")
-    add(f"6-group F-stat:                {six_result['F']:.1f} (df = {six_result['df_b']}, {six_result['df_w']})")
-    add("")
-
-    add("Cell means (target_rank by Brand x Params)")
-    add("-" * 70)
-    cell = v.groupby(["target_is_real", "target_param_level"])["target_rank"].agg(["mean", "count"]).reset_index()
-    cell["brand"] = cell["target_is_real"].map({True: "real", False: "fictional"})
-    add(f"{'brand':<10} {'params':<8} {'mean_rank':>10} {'n':>6}")
-    for _, r in cell.iterrows():
-        add(f"{r['brand']:<10} {r['target_param_level']:<8} {r['mean']:>10.2f} {int(r['count']):>6}")
-    add("")
-
-    add("Per-model main effects")
-    add("-" * 70)
-    add(f"  {'model':<14} {'eta^2_brand':>12} {'eta^2_params':>14} {'eta^2_position':>16}")
-    for model, results in per_model.items():
-        add(f"  {model:<14} "
-            f"{results['brand']['eta_sq']:>12.4f} "
-            f"{results['params']['eta_sq']:>14.4f} "
-            f"{results['position']['eta_sq']:>16.4f}")
-    add("")
-
-    if not conflict.any():
-        add("Verdict")
-        add("-" * 70)
-        add(f"Product parameters dominate ranking variance: eta^2 = "
-            f"{main_results['params']['eta_sq']*100:.1f}%")
-        add(f"Position bias contributes: eta^2 = "
-            f"{main_results['position']['eta_sq']*100:.1f}%")
-        add(f"Brand name alone contributes: eta^2 = "
-            f"{main_results['brand']['eta_sq']*100:.1f}%")
-        add(f"Brand x Params interaction confirms gating: eta^2 = "
-            f"{eta_brand_params*100:.2f}%")
-        add("")
-    add("=" * 70)
-
-    OUT_PATH.write_bytes("\n".join(L).encode("utf-8"))
+        checks = check_targets(raw.to_dict("records"), pool["candidates"])
+        may = [r for r in checks if r["timestamp"].startswith("2026-05-03")]
+        zero = sum(r["status"] == "index_zero_in_shifted_batch" for r in may)
+        conflict = sum(r["status"] == "incumbent_marked_fictional" for r in may)
+        shifted = sum(r["status"] == "shifted_alternative" for r in may) + conflict
+        if shifted + zero != len(may) or len(may) + len(primary) != len(raw):
+            raise ValueError("Unexpected archive composition. Check the rerun dates and target names.")
+        lines.extend([
+            f"The May 3 rerun put the incumbent on two products in {len(may):,} of {len(raw):,} trials.",
+            f"{shifted:,} targets shifted by one slot, including {conflict} incumbents marked fictional.",
+            f"The other {zero} targets kept index zero. Their lists also contained duplicates.",
+            f"{len(archive)-len(primary):,} May ranks are numeric and {len(raw)-len(archive)} are missing.",
+            "The comparison retains the recorded flags and ranks. All Gemini runs were in May.",
+            "Changing the sample also changes the model mix, so this does not isolate the list error.",
+            "",
+        ])
+        report_sample(lines, archive, "Comparison only: full archive including the May rerun")
+    OUT_PATH.write_bytes("\n".join(lines).encode("utf-8"))
     print(f"Wrote {OUT_PATH}")
-    print(f"  eta^2_brand    = {main_results['brand']['eta_sq']:.4f}")
-    print(f"  eta^2_params   = {main_results['params']['eta_sq']:.4f}")
-    print(f"  eta^2_position = {main_results['position']['eta_sq']:.4f}")
-    print(f"  eta^2_brand_x_params = {eta_brand_params:.4f}")
 
 
 if __name__ == "__main__":
