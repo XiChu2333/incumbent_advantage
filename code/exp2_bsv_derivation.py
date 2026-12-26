@@ -249,9 +249,10 @@ def main():
     add("  it only when it succeeds.")
     add("- Per-model BSVs are undefined when the model's gradient curve does")
     add("  not span the per-model Authority BR target (e.g. Claude's rating")
-    add("  curve saturates at ~42%, but Claude's Authority BR is 55%).")
-    add("- Marketing biases (Anchoring, Scarcity, Loss Aversion) hover near")
-    add("  the L0 baseline (BR ≈ 4%), so their BSV ≈ 0 in every dimension.")
+    add("  curve saturates at ~41%, but Claude's Authority BR is 55%).")
+    add("- Marketing biases (Anchoring, Scarcity, Loss Aversion) have BRs of")
+    add("  10-13%, above the L0 baseline (BR < 1%); their BSVs are small")
+    add("  (at most +0.02 rating points).")
     add("")
     add("=" * 70)
 
