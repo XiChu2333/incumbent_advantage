@@ -63,9 +63,10 @@ SUBCAT_LABELS = ["Moist.", "Sunsc.", "Clean.", "BHA"]
 
 def fig3_summary():
     # ── Load data ──
-    df = pd.read_csv(os.path.join(RESULTS, "exp3", "exp3_raw.csv"))
-    df = df[(df.is_parse_fail.astype(str) != "True") &
-            (df.is_refusal.astype(str) != "True")].copy()
+    df_raw = pd.read_csv(os.path.join(RESULTS, "exp3", "exp3_raw.csv"))
+    df = df_raw[(df_raw.is_parse_fail.astype(str) != "True") &
+                (df_raw.is_refusal.astype(str) != "True")].copy()
+    n_valid = len(df)
 
     beta = df[df.protocol == "beta"].copy()
     alpha = df[df.protocol == "alpha"].copy()
@@ -139,11 +140,10 @@ def fig3_summary():
             sub = beta[(beta.scenario == s) & (beta.subcat == sc)]
             subcat_isr[s][sc] = sub.chose_real.mean() * 100 if len(sub) > 0 else 0
 
-    # ── Validity stats for subtitle (compute from unfiltered data) ──
-    df_raw = pd.read_csv(os.path.join(RESULTS, "exp3", "exp3_raw.csv"))
+    # One task has a failed attempt and a retry. Validity is per recorded row.
+    task_key = ["scenario", "subcat", "model", "lang", "protocol", "repeat"]
+    n_tasks = len(df_raw.drop_duplicates(subset=task_key))
     n_total = len(df_raw)
-    n_valid = len(df_raw[(df_raw.is_parse_fail.astype(str) != "True") &
-                         (df_raw.is_refusal.astype(str) != "True")])
     validity = n_valid / n_total * 100 if n_total > 0 else 0
 
     # ── Figure layout: 2 rows × 3 columns ──
@@ -296,7 +296,7 @@ def fig3_summary():
     # ── Suptitle ──
     fig.suptitle(
         "Experiment 3: Multi-Agent GEO Competition — Summary\n"
-        f"4,800 calls · {validity:.1f}% valid · "
+        f"{n_tasks:,} tasks · {n_valid:,}/{n_total:,} valid rows ({validity:.1f}%)\n"
         "5 scenarios × 4 subcategories × 3 models × 2 languages × 2 protocols × 20 reps",
         fontsize=12, fontweight="bold", y=0.97
     )
