@@ -1,10 +1,12 @@
 """Regression checks on the archived Paper 1 data. No model calls."""
 import json
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
 
 from data_checks import choice_rows, dual_choice_result, fictional_pool, unresolved
+from audit_exp1d_inputs import audit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,6 +49,31 @@ def main():
     conflict = ~d.target_is_real & d.target_brand_name.eq(d.subcat.map({k:v[0] for k,v in pools.items()}))
     assert conflict.sum() == 483
     print("Historical target-flag conflicts:",int(conflict.sum()),"(left unchanged)")
+    checked = audit()
+    assert Counter(r["status"] for r in checked) == {
+        "matches_reference": 9545, "incumbent_marked_fictional": 483,
+        "shifted_alternative": 3885, "index_zero_in_shifted_batch": 487,
+    }
+    batch = [r for r in checked if r["status"] != "matches_reference"]
+    assert {r["timestamp"][:10] for r in batch} == {"2026-05-03"}
+    assert Counter(r["model"] for r in batch) == {
+        "gemini-flash": 4800, "claude-sonnet": 54, "gpt-4o-mini": 1,
+    }
+    from exp1d_decompose import SUBCATEGORIES, build_decompose_prompt
+    for sub, names in pools.items():
+        incumbent = SUBCATEGORIES[sub]["brand_real"]
+        assert names[0] == incumbent
+        try:
+            build_decompose_prompt(sub, "en", 1, 1, 0, {sub: names[:9]})
+        except ValueError as exc:
+            assert "nine distinct alternatives" in str(exc)
+        else:
+            raise AssertionError("Repeated incumbent was accepted")
+        fixed = fictional_pool(names, incumbent, 9)[:9]
+        for lang in ("en", "zh"):
+            prompt, letter, real, _, _ = build_decompose_prompt(sub, lang, 1, 1, 0, {sub: fixed})
+            assert not real and letter == "A" and fixed[0] in prompt.split("\n\n")[2].splitlines()[0]
+            assert all(prompt.count(name) == 1 for name in [incumbent] + fixed)
 
 
 if __name__ == "__main__":

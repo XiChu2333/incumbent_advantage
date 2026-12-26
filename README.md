@@ -43,6 +43,7 @@ Run these from the repository root. No model calls are needed.
 
 ~~~sh
 python -B code/check_archived_data.py
+python -B code/audit_exp1d_inputs.py
 python -B code/exp1b_report_regenerator.py
 python -B code/exp1c_report_regenerator.py
 python -B code/exp1c_english_only_table.py
@@ -53,7 +54,11 @@ python -B code/exp2b_report_regenerator.py
 
 The original CSV responses and stored parser outputs are preserved. The analysis excludes unresolved A/B format examples previously counted as A (4 in 1b, 5 in 1c, 1 in 2b, and 1 in search-goods S2). Exp 1b has 0/659 overrides. The four cells have zero within-cell variance, and there are no eligible responses for the memory probe. Exp 1c has 8,251 binary outcomes after 385 parse failures including the five examples, and four refusals. Linear BSV uses those choices. Nonlinear fits can vary with the numerical environment.
 
-The 1a, 1b and 1d loaders now exclude the incumbent from the candidate pool. In archived Exp 1d, 483 target names match the incumbent despite a false target flag. Five additional rank entries are nonnumeric. The descriptive report uses valid rankings with the historical target flags and explicitly counts these conflicts. The original prompts cannot be reconstructed from those flags alone.
+The 1a, 1b and 1d loaders now exclude the incumbent from the candidate pool. The historical Exp 1d loader took the first nine names and prepended the incumbent. When the first name was already the incumbent this put the same brand in two slots and omitted the final alternative.
+
+In the archived May 3 Exp 1d batch, all 4,368 nonzero target indices name the preceding entry of the reference list. Of these, 483 have an incumbent name with a fictional target flag. Another 487 rows in the batch have target index zero, which cannot detect the shift from the target name alone. The CSV did not store the full prompt. The archived report retains the original outcomes and flags, with five nonnumeric ranks excluded. The separate Gemini rerun CSV covers the same 4,800 task keys as the main CSV.
+
+To export the per-record checks without modifying the archive, run `python -B code/audit_exp1d_inputs.py --export exp1d_checks.csv` with a new file name. The reference names are for checking the design only. Changing a recorded brand name cannot recreate a response to a different product list.
 
 ## Languages
 

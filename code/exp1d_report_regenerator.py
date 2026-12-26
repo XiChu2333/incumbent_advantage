@@ -14,7 +14,9 @@ Run:    python exp1d_report_regenerator.py
 Output: overwrites results/exp1d/exp1d_report.txt
 """
 
+import json
 import math
+from audit_exp1d_inputs import check_targets
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -119,8 +121,14 @@ def main():
     add(f"Total rows:           {n_total}")
     add(f"Invalid or missing ranks: {n_pf} ({100*n_pf/n_total:.2f}%)")
     if conflict.any():
+        pool = json.loads((ROOT / "results/preflight/fictional_brands.json").read_text(encoding="utf-8"))
+        checked = check_targets(df.to_dict("records"), pool["candidates"])
+        shifted = sum(r["status"] in {"incumbent_marked_fictional", "shifted_alternative"} for r in checked)
+        zero = sum(r["status"] == "index_zero_in_shifted_batch" for r in checked)
         add(f"WARNING: {conflict.sum()} target names match the incumbent despite target_is_real=False.")
-        add("All estimates below use the recorded target flags. Historical prompts require review.")
+        add(f"These are included in {shifted} target names shifted by one index relative to the reference list.")
+        add(f"Another {zero} index-zero targets are in the same affected batches. Their names alone cannot detect a shift.")
+        add("The archived CSV omits filler orders. The estimates below reproduce historical labels and ranks.")
     add(f"Valid rows (N):       {n_valid}")
     add(f"Models tested:        {sorted(v['model'].unique())}")
     add(f"Subcategories:        {sorted(v['subcat'].unique())}")
@@ -186,7 +194,7 @@ def main():
         add("")
     add("=" * 70)
 
-    OUT_PATH.write_text("\n".join(L), encoding="utf-8")
+    OUT_PATH.write_bytes("\n".join(L).encode("utf-8"))
     print(f"Wrote {OUT_PATH}")
     print(f"  eta^2_brand    = {main_results['brand']['eta_sq']:.4f}")
     print(f"  eta^2_params   = {main_results['params']['eta_sq']:.4f}")

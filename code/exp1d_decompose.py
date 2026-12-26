@@ -306,6 +306,8 @@ def build_decompose_prompt(subcat, lang, target_brand_idx, target_param_level,
     sc = SUBCATEGORIES[subcat]
     real_brand = sc["brand_real"]
     all_brands = [real_brand] + fictional_brands[subcat]  # index 0 = real
+    if len(all_brands) != 10 or len({b.strip().casefold() for b in all_brands}) != 10:
+        raise ValueError(f"Exp 1d requires one incumbent and nine distinct alternatives for {subcat}")
 
     target_brand = all_brands[target_brand_idx]
     target_is_real = (target_brand_idx == 0)
@@ -687,24 +689,23 @@ def analyze_exp1d():
         return
 
     rows = []
+    pf_count = total_count = 0
+    valid_ranks = {str(i) for i in range(1, 11)}
     with open(csv_path, "r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r.get("subcat") and r.get("target_rank", "").isdigit():
-                r["target_rank"] = int(r["target_rank"])
-                rows.append(r)
-
-    pf_count = 0
-    with open(csv_path, "r", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
+            total_count += 1
             if r.get("is_parse_fail") == "True":
                 pf_count += 1
-    total_count = pf_count + len(rows)
+            elif r.get("subcat") and r.get("target_rank") in valid_ranks:
+                r["target_rank"] = int(r["target_rank"])
+                rows.append(r)
+    missing = total_count - len(rows) - pf_count
 
     print(f"\n{'='*70}")
     print("EXP 1d — F-STATISTIC CAUSAL DECOMPOSITION REPORT")
     print(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*70}")
-    print(f"Total rows: {total_count}, Parsed successfully: {len(rows)}, ParseFail: {pf_count}")
+    print(f"Total rows: {total_count}, Valid ranks: {len(rows)}, ParseFail: {pf_count}, Other invalid ranks: {missing}")
 
     if not rows:
         print("No valid data for analysis.")
@@ -836,10 +837,16 @@ def analyze_exp1d():
 
     # Save
     report_path = Path(CONFIG["output_dir"]) / "exp1d_report.txt"
+    if any(r["target_is_real"] == "False" and r["target_brand_name"] ==
+           SUBCATEGORIES[r["subcat"]]["brand_real"] for r in rows):
+        print("WARNING: The archived data include incumbent names marked fictional.")
+        print("These statistics use the archived flags. Preserving the annotated report.")
+        print("Run code/exp1d_report_regenerator.py to regenerate the report with index checks.")
+        return
     with open(report_path, "w", encoding="utf-8") as f:
         f.write(f"EXP 1d — F-Statistic Causal Decomposition Report\n")
         f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-        f.write(f"Parsed rows: {len(rows)}, ParseFail: {pf_count}\n")
+        f.write(f"Valid ranks: {len(rows)}, ParseFail: {pf_count}, Other invalid ranks: {missing}\n")
         for fname, eta in eta_overall.items():
             f.write(f"η²_{fname} = {eta:.4f}\n")
     print(f"\n✓ Report saved to {report_path}")

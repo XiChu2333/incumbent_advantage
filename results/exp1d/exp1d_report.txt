@@ -4,7 +4,9 @@ CSV source:           exp1d_raw.csv
 Total rows:           14400
 Invalid or missing ranks: 5 (0.03%)
 WARNING: 483 target names match the incumbent despite target_is_real=False.
-All estimates below use the recorded target flags. Historical prompts require review.
+These are included in 4368 target names shifted by one index relative to the reference list.
+Another 487 index-zero targets are in the same affected batches. Their names alone cannot detect a shift.
+The archived CSV omits filler orders. The estimates below reproduce historical labels and ranks.
 Valid rows (N):       14395
 Models tested:        ['claude-sonnet', 'gemini-flash', 'gpt-4o-mini']
 Subcategories:        ['bha_exfoliant', 'cleanser', 'moisturizer', 'sunscreen']
