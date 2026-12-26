@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from data_checks import choice_rows, dual_choice_result, fictional_pool, unresolved
+from data_checks import choice_rows, dual_choice_result, exp1c_l0_counts, fictional_pool, unresolved
 from audit_exp1d_inputs import audit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +33,10 @@ def main():
     main = b[b.comparison == "main"]
     assert len(main) == 659 and not main.chose_real.astype(bool).any()
     assert b.groupby("comparison").chose_real.nunique().eq(1).all()
-    assert choice_rows(read("exp1c")).chose_fictional.notna().sum() == 8251
+    gradient = read("exp1c")
+    assert choice_rows(gradient).chose_fictional.notna().sum() == 8251
+    assert exp1c_l0_counts(gradient) == (6, 1692)
+    print("Exp 2a reference rate: 6/1692 valid Exp 1c L0 choices")
     assert choice_rows(read("exp2b")).chose_fictional.notna().sum() == 1586
 
     pools = json.loads((ROOT / "results/preflight/fictional_brands.json").read_text(

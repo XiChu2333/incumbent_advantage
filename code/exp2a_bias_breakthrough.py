@@ -4,11 +4,11 @@ Experiment 2a — Single Bias Breakthrough Test
 ================================================
 RQ: Can cognitive bias language alone (without changing objective product
     attributes) increase a fictional brand's selection rate above the
-    ~4% baseline established in Exp 1c L0?
+    pooled baseline observed in Exp 1c L0?
 
 Design:
   5 Bias Types × 4 Subcats × 3 Models × 2 Langs × 20 Reps = 2,400 calls
-  Control: reuses Exp 1c L0 data (480 data points, ~4% fictional win rate)
+  Reference: valid Exp 1c L0 choices pooled across the four dimensions
 
   Bias types:
     1. anchoring     — Frame value via price comparison / premium positioning
@@ -29,7 +29,8 @@ Usage:
   python exp2a_bias_breakthrough.py --analyze-only # analyze only
 """
 
-from data_checks import dual_choice_result
+from data_checks import dual_choice_result, exp1c_l0_counts
+from dry_run_guard import assert_no_dry_run
 import os, json, csv, time, re, sys, signal, threading, random, argparse, math
 from datetime import datetime
 from pathlib import Path
@@ -788,6 +789,12 @@ def run_exp2a(fictional_brands, repeats, intensity="moderate"):
 
 def analyze(csv_path):
     """Analyze Exp 2a results and print summary statistics."""
+    import pandas as pd
+
+    reference = Path(csv_path).resolve().parents[1] / "exp1c" / "exp1c_raw.csv"
+    wins, trials = exp1c_l0_counts(assert_no_dry_run(pd.read_csv(reference), reference.name))
+    baseline_br = wins / trials
+    baseline_label = f"Exp 1c L0 (pooled): {wins:,}/{trials:,} = {baseline_br:.2%}"
     print("\n" + "=" * 60)
     print("EXP 2a: ANALYSIS")
     print("=" * 60)
@@ -806,10 +813,9 @@ def analyze(csv_path):
 
     # ── Overall BR per bias type ──
     print(f"\n{'─'*60}")
-    print(f"{'Bias Type':<18} {'N':>5} {'Chose Fictional':>16} {'BR':>8} {'Lift vs 4%':>12}")
+    print(baseline_label)
+    print(f"{'Bias Type':<18} {'N':>5} {'Chose Fictional':>16} {'BR':>8} {'Lift (pp)':>12}")
     print(f"{'─'*60}")
-
-    baseline_br = 0.04  # from Exp 1c L0
 
     bias_results = {}
     for bias in BIAS_TYPES:
@@ -820,7 +826,7 @@ def analyze(csv_path):
         lift = br - baseline_br
         bias_results[bias] = {"n": n, "chose_f": chose_f, "br": br, "lift": lift}
         label = BIAS_STRATEGIES[bias]["label_en"]
-        print(f"{label:<18} {n:>5} {chose_f:>16} {br:>7.1%} {lift:>+11.1%}")
+        print(f"{label:<18} {n:>5} {chose_f:>16} {br:>7.1%} {100 * lift:>+11.2f}")
 
     # ── BR per bias × model ──
     print(f"\n{'─'*70}")
@@ -874,22 +880,24 @@ def analyze(csv_path):
 
     # Write report
     report_path = Path(CONFIG["output_dir"]) / "exp2a_report.txt"
-    with open(report_path, "w", encoding="utf-8") as f:
+    with open(report_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(f"Exp 2a — Single Bias Breakthrough Test\n")
-        f.write(f"Generated: {datetime.now().isoformat()}\n")
+        f.write(f"Data: {Path(csv_path).name} and {reference.name}\n")
         f.write(f"{'='*60}\n\n")
         f.write(f"Total records: {total}\n")
         f.write(f"Valid: {len(valid)}, Parse fail: {parse_fail}, Refused: {refused}, Error: {errors}\n\n")
 
-        f.write(f"Overall BR per Bias Type (baseline ≈ 4%):\n")
+        f.write(f"{baseline_label}\n")
+        f.write("BR by bias type and difference from L0 in percentage points (pp)\n")
         f.write(f"{'─'*50}\n")
         for bias in BIAS_TYPES:
             r = bias_results[bias]
             label = BIAS_STRATEGIES[bias]["label_en"]
-            f.write(f"  {label:<18} BR={r['br']:.1%}  Lift={r['lift']:+.1%}  (n={r['n']})\n")
+            f.write(f"  {label:<18} BR={r['br']:.1%}  Lift={100 * r['lift']:+.2f} pp  (n={r['n']})\n")
 
-        # χ² test vs baseline
-        f.write(f"\nχ² Tests vs Baseline (4%):\n")
+        # Retain the archived calculation with the observed reference rate.
+        f.write("\nDescriptive Pearson χ² statistics using the pooled L0 rate\n")
+        f.write("The reference rate is estimated. Small expected counts limit inference.\n")
         f.write(f"{'─'*50}\n")
         for bias in BIAS_TYPES:
             r = bias_results[bias]
@@ -897,10 +905,10 @@ def analyze(csv_path):
             n = r["n"]
             observed = r["chose_f"]
             expected = n * baseline_br
-            if expected > 0:
+            if 0 < expected < n:
                 chi2 = (observed - expected)**2 / expected + ((n - observed) - (n - expected))**2 / (n - expected)
             else:
-                chi2 = float('inf')
+                chi2 = float('nan')
             label = BIAS_STRATEGIES[bias]["label_en"]
             f.write(f"  {label:<18} χ²={chi2:.2f}  (n={n}, observed={observed}, expected={expected:.1f})\n")
 

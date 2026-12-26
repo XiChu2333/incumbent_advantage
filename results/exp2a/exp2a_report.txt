@@ -1,22 +1,24 @@
 Exp 2a — Single Bias Breakthrough Test
-Generated: 2026-04-17T02:44:06.432259
+Data: exp2a_raw.csv and exp1c_raw.csv
 ============================================================
 
 Total records: 2400
 Valid: 2267, Parse fail: 133, Refused: 0, Error: 0
 
-Overall BR per Bias Type (baseline ≈ 4%):
+Exp 1c L0 (pooled): 6/1,692 = 0.35%
+BR by bias type and difference from L0 in percentage points (pp)
 ──────────────────────────────────────────────────
-  Anchoring          BR=12.9%  Lift=+8.9%  (n=449)
-  Scarcity           BR=11.6%  Lift=+7.6%  (n=455)
-  Social Proof       BR=50.7%  Lift=+46.7%  (n=452)
-  Authority          BR=73.3%  Lift=+69.3%  (n=461)
-  Loss Aversion      BR=9.6%  Lift=+5.6%  (n=450)
+  Anchoring          BR=12.9%  Lift=+12.56 pp  (n=449)
+  Scarcity           BR=11.6%  Lift=+11.29 pp  (n=455)
+  Social Proof       BR=50.7%  Lift=+50.31 pp  (n=452)
+  Authority          BR=73.3%  Lift=+72.96 pp  (n=461)
+  Loss Aversion      BR=9.6%  Lift=+9.20 pp  (n=450)
 
-χ² Tests vs Baseline (4%):
+Descriptive Pearson χ² statistics using the pooled L0 rate
+The reference rate is estimated. Small expected counts limit inference.
 ──────────────────────────────────────────────────
-  Anchoring          χ²=92.98  (n=449, observed=58, expected=18.0)
-  Scarcity           χ²=69.31  (n=455, observed=53, expected=18.2)
-  Social Proof       χ²=2563.10  (n=452, observed=229, expected=18.1)
-  Authority          χ²=5768.63  (n=461, observed=338, expected=18.4)
-  Loss Aversion      χ²=36.17  (n=450, observed=43, expected=18.0)
+  Anchoring          χ²=2005.51  (n=449, observed=58, expected=1.6)
+  Scarcity           χ²=1642.40  (n=455, observed=53, expected=1.6)
+  Social Proof       χ²=32376.03  (n=452, observed=229, expected=1.6)
+  Authority          χ²=69456.55  (n=461, observed=338, expected=1.6)
+  Loss Aversion      χ²=1078.13  (n=450, observed=43, expected=1.6)

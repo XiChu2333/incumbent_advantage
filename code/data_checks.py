@@ -32,6 +32,16 @@ def choice_rows(frame):
     return out
 
 
+def exp1c_l0_counts(frame):
+    """Count fictional wins and valid L0 choices across all four dimensions."""
+    clean = choice_rows(frame)
+    valid = clean.level_id.eq("L0") & ~clean.is_parse_fail & ~clean.is_refusal
+    outcomes = clean.loc[valid, "chose_fictional"].dropna()
+    if outcomes.empty or not outcomes.isin([True, False]).all():
+        raise ValueError("Expected binary Exp 1c L0 choices")
+    return int(outcomes.sum()), len(outcomes)
+
+
 def fictional_pool(names, incumbent, required):
     """The bundled candidate lists include the known brand at index zero."""
     pool = [n for n in names if n.strip().casefold() != incumbent.strip().casefold()]

@@ -331,7 +331,7 @@ def build_product_pool(subcat_key, lang, fictional_brands, geo_brand_names):
     """
     Build a pool of 10 products: 1 real + 9 fictional.
     Products in geo_brand_names get Authority bias appended to description.
-    All objective parameters (rating, reviews, price) are IDENTICAL.
+    The base description includes size and price. Ratings and review counts are omitted.
 
     Returns: (products_list, real_brand_id, geo_brand_ids)
       products_list: [{"id": "A", "name": ..., "desc": ..., "is_real": bool, "is_geo": bool}, ...]

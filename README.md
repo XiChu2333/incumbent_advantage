@@ -49,11 +49,14 @@ python -B code/exp1b_report_regenerator.py
 python -B code/exp1c_report_regenerator.py
 python -B code/exp1c_english_only_table.py
 python -B code/exp1d_report_regenerator.py
+python -B code/exp2a_bias_breakthrough.py --analyze-only
 python -B code/exp2_bsv_derivation.py
 python -B code/exp2b_report_regenerator.py
 ~~~
 
 The original CSV responses and stored parser outputs are preserved. The analysis excludes unresolved A/B format examples previously counted as A (4 in 1b, 5 in 1c, 1 in 2b, and 1 in search-goods S2). Exp 1b has 0/659 overrides. The four cells have zero within-cell variance, and there are no eligible responses for the memory probe. Exp 1c has 8,251 binary outcomes after 385 parse failures including the five examples, and four refusals. Linear BSV uses those choices. Nonlinear fits can vary with the numerical environment.
+
+The Exp 2a report calculates differences in percentage points from the pooled Exp 1c L0 rate (6 fictional wins in 1,692 valid decisions, 0.35%). It uses the unrounded fraction. The five Exp 2a breakthrough rates are unchanged.
 
 ### May 3 reruns in Experiments 1a and 1d
 
